@@ -1,0 +1,479 @@
+
+# ================= EXECUÇÃO =================
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+
+- GPU package (short-range, long-range and three-body potentials): doi:10.1016/j.cpc.2010.12.021, doi:10.1016/j.cpc.2011.10.012, doi:10.1016/j.cpc.2013.08.002, doi:10.1016/j.commatsci.2014.10.068, doi:10.1016/j.cpc.2016.10.020, doi:10.3233/APC200086
+
+@Article{Brown11,
+ author = {W. M. Brown and P. Wang and S. J. Plimpton and A. N. Tharrington},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers---Short Range Forces},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2011,
+ volume =  182,
+ pages =   {898--911},
+ doi =     {10.1016/j.cpc.2010.12.021}
+}
+
+@Article{Brown12,
+ author = {W. M. Brown and A. Kohlmeyer and S. J. Plimpton and A. N. Tharrington},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers - Particle-Particle Particle-Mesh},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2012,
+ volume =  183,
+ doi =     {10.1016/j.cpc.2011.10.012},
+ pages =   {449--459}
+}
+
+@Article{Brown13,
+ author = {W. M. Brown and Y. Masako},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers---Three-Body Potentials},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2013,
+ volume =  184,
+ pages =   {2785--2793},
+ doi =     {10.1016/j.cpc.2013.08.002},
+}
+
+@Article{Trung15,
+ author = {T. D. Nguyen and S. J. Plimpton},
+ title = {Accelerating Dissipative Particle Dynamics Simulations for Soft Matter Systems},
+ journal = {Comput.\ Mater.\ Sci.},
+ year =    2015,
+ doi =     {10.1016/j.commatsci.2014.10.068},
+ volume =  100,
+ pages =   {173--180}
+}
+
+@Article{Trung17,
+ author = {T. D. Nguyen},
+ title = {{GPU}-Accelerated {T}ersoff Potentials for Massively Parallel
+    Molecular Dynamics Simulations},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2017,
+ doi =     {10.1016/j.cpc.2016.10.020},
+ volume =  212,
+ pages =   {113--122}
+}
+
+@inproceedings{Nikolskiy19,
+ author = {V. Nikolskiy and V. Stegailov},
+ title = {{GPU} Acceleration of Four-Site Water Models in {LAMMPS}},
+ booktitle = {Proceedings of the International Conference on Parallel
+    Computing (ParCo 2019), Prague, Czech Republic},
+ doi =     {10.3233/APC200086},
+ year =    2019
+}
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 209.2 | 209.2 | 209.2 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+         0   296.93558      700            0              0              350            0              0              350            0              0              0              0              0              0              0             -1600           0            
+     10000   298.50668      700            0              0              350            0              0              350            0              0              11.816573      12.952177      12.952177      0              0             -1612.714       0.00048664117
+     20000   299.23324      700            0              0              350            0              0              350            0              0              12.034427     -5.0447726     -5.0447726      0              0             -1623.4023      0.00048300379
+     25000   287.62583      700            0              0              350            0              0              350            0              0              11.789366     -14.20959      -14.20959       0              0             -1627.829       0.00048147273
+Loop time of 1688.04 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.559 ns/day, 9.378 hours/ns, 14.810 timesteps/s, 368.090 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 121.43     | 121.43     | 121.43     |   0.0 |  7.19
+Bond    | 154.71     | 154.71     | 154.71     |   0.0 |  9.17
+Kspace  | 752.72     | 752.72     | 752.72     |   0.0 | 44.59
+Neigh   | 0.12283    | 0.12283    | 0.12283    |   0.0 |  0.01
+Comm    | 37.946     | 37.946     | 37.946     |   0.0 |  2.25
+Output  | 0.08594    | 0.08594    | 0.08594    |   0.0 |  0.01
+Modify  | 609.3      | 609.3      | 609.3      |   0.0 | 36.10
+Other   |            | 11.71      |            |       |  0.69
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205131 ave      205131 max      205131 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 2080
+Dangerous builds = 0
+unfix fcontrolL
+timestep 2
+
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     25000   287.62583      700            0              0              350            0              0              350            0              0              11.789366     -14.20959      -14.20959       0              0             -1627.829       0.00048147273
+     30000   294.46952      700            0              0              350            0              0              350            0              0              12.230901      18.95908       18.95908       0              0             -1627.829       0.00048204628
+     40000   281.54936      700            0              0              350            0              0              350            0              0              11.459247     -10.063273     -10.063273      0              0             -1627.829       0.00048204628
+     50000   301.81273      700            0              0              350            0              0              350            0              0              12.049513      2.4876867      2.4876867      0              0             -1627.829       0.00048204628
+Loop time of 1627.01 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.655 ns/day, 9.039 hours/ns, 15.366 timesteps/s, 381.897 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 108.98     | 108.98     | 108.98     |   0.0 |  6.70
+Bond    | 154.64     | 154.64     | 154.64     |   0.0 |  9.50
+Kspace  | 706.45     | 706.45     | 706.45     |   0.0 | 43.42
+Neigh   | 0.05563    | 0.05563    | 0.05563    |   0.0 |  0.00
+Comm    | 34.294     | 34.294     | 34.294     |   0.0 |  2.11
+Output  | 0.068581   | 0.068581   | 0.068581   |   0.0 |  0.00
+Modify  | 610.98     | 610.98     | 610.98     |   0.0 | 37.55
+Other   |            | 11.54      |            |       |  0.71
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205114 ave      205114 max      205114 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 904
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     50000   301.81273      700            0              0              350            0              0              350            0              0              12.049513      2.4876867      2.4876867      0              0             -1627.829       0.00048204628
+     60000   294.38585      700            0              0              350            0              0              350            0              0              11.515801     -26.290799     -26.290799      0              0             -1635.6656      0.00047888289
+     70000   296.1508       700            0              0              350            0              0              350            0              0              12.265967     -48.128306     -48.128306      0              0             -1648.5343      0.00047464397
+     75000   294.4598       700            0              0              350            0              0              350            0              0              11.909643     -48.062768     -48.062768      0              0             -1655.2596      0.00047272008
+Loop time of 1622.5 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.663 ns/day, 9.014 hours/ns, 15.408 timesteps/s, 382.958 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 115.49     | 115.49     | 115.49     |   0.0 |  7.12
+Bond    | 154.77     | 154.77     | 154.77     |   0.0 |  9.54
+Kspace  | 695.15     | 695.15     | 695.15     |   0.0 | 42.84
+Neigh   | 0.043729   | 0.043729   | 0.043729   |   0.0 |  0.00
+Comm    | 34.042     | 34.042     | 34.042     |   0.0 |  2.10
+Output  | 0.12588    | 0.12588    | 0.12588    |   0.0 |  0.01
+Modify  | 611.35     | 611.35     | 611.35     |   0.0 | 37.68
+Other   |            | 11.53      |            |       |  0.71
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205158 ave      205158 max      205158 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 797
+Dangerous builds = 0
+unfix fcontrolL
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     75000   294.4598       700            0              0              350            0              0              350            0              0              11.909643     -48.062768     -48.062768      0              0             -1655.2596      0.00047272008
+     80000   316.49634      700            0              0              350            0              0              350            0              0              12.076752      11.811581      11.811581      0              0             -1655.2596      0.00047404824
+     90000   292.60804      700            0              0              350            0              0              350            0              0              11.431159     -17.441782     -17.441782      0              0             -1655.2596      0.00047404824
+    100000   293.41795      700            0              0              350            0              0              350            0              0              11.800546      20.102672      20.102672      0              0             -1655.2596      0.00047404824
+Loop time of 1629.19 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.652 ns/day, 9.051 hours/ns, 15.345 timesteps/s, 381.385 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 115.06     | 115.06     | 115.06     |   0.0 |  7.06
+Bond    | 154.45     | 154.45     | 154.45     |   0.0 |  9.48
+Kspace  | 703.3      | 703.3      | 703.3      |   0.0 | 43.17
+Neigh   | 0.046021   | 0.046021   | 0.046021   |   0.0 |  0.00
+Comm    | 34.113     | 34.113     | 34.113     |   0.0 |  2.09
+Output  | 0.068121   | 0.068121   | 0.068121   |   0.0 |  0.00
+Modify  | 610.62     | 610.62     | 610.62     |   0.0 | 37.48
+Other   |            | 11.54      |            |       |  0.71
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205092 ave      205092 max      205092 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 843
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    100000   293.41795      700            0              0              350            0              0              350            0              0              11.800546      20.102672      20.102672      0              0             -1655.2596      0.00047404824
+    110000   289.48987      700            0              0              350            0              0              350            0              0              11.892257     -30.873675     -30.873675      0              0             -1660.7092      0.00047156116
+    120000   290.23994      700            0              0              350            0              0              350            0              0              11.900353     -39.516464     -39.516464      0              0             -1666.7734      0.00046965213
+    125000   299.72076      700            0              0              350            0              0              350            0              0              11.563158      62.985394      62.985394      0              0             -1675.2031      0.00046958753
+Loop time of 1626.12 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.657 ns/day, 9.034 hours/ns, 15.374 timesteps/s, 382.106 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 115.16     | 115.16     | 115.16     |   0.0 |  7.08
+Bond    | 154.25     | 154.25     | 154.25     |   0.0 |  9.49
+Kspace  | 700.41     | 700.41     | 700.41     |   0.0 | 43.07
+Neigh   | 0.042375   | 0.042375   | 0.042375   |   0.0 |  0.00
+Comm    | 34.018     | 34.018     | 34.018     |   0.0 |  2.09
+Output  | 0.092882   | 0.092882   | 0.092882   |   0.0 |  0.01
+Modify  | 610.61     | 610.61     | 610.61     |   0.0 | 37.55
+Other   |            | 11.54      |            |       |  0.71
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205077 ave      205077 max      205077 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 775
+Dangerous builds = 0
+unfix fcontrolL
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    125000   299.72076      700            0              0              350            0              0              350            0              0              11.563158      62.985394      62.985394      0              0             -1675.2031      0.00046958753
+    130000   297.98895      700            0              0              350            0              0              350            0              0              11.427768     -43.376824     -43.376824      0              0             -1675.2031      0.0004683979 
+    140000   310.02448      700            0              0              350            0              0              350            0              0              11.65122      -9.8213922     -9.8213922      0              0             -1675.2031      0.0004683979 
+    150000   305.8614       700            0              0              350            0              0              350            0              0              12.094366      17.493674      17.493674      0              0             -1675.2031      0.0004683979 
+Loop time of 1623.58 on 1 procs for 25000 steps with 24854 atoms
+
+Performance: 2.661 ns/day, 9.020 hours/ns, 15.398 timesteps/s, 382.702 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 113.68     | 113.68     | 113.68     |   0.0 |  7.00
+Bond    | 154.82     | 154.82     | 154.82     |   0.0 |  9.54
+Kspace  | 698.34     | 698.34     | 698.34     |   0.0 | 43.01
+Neigh   | 0.041181   | 0.041181   | 0.041181   |   0.0 |  0.00
+Comm    | 33.84      | 33.84      | 33.84      |   0.0 |  2.08
+Output  | 0.068505   | 0.068505   | 0.068505   |   0.0 |  0.00
+Modify  | 611.23     | 611.23     | 611.23     |   0.0 | 37.65
+Other   |            | 11.56      |            |       |  0.71
+
+Nlocal:          24854 ave       24854 max       24854 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         205225 ave      205225 max      205225 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.0559266
+Neighbor list builds = 757
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+unfix wallSb
+#include loop.lammps
+restart 250000 memb.restart
+
+run 2500000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.062183678
+  grid = 150 6 5
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.025091884
+  estimated relative force accuracy = 7.5563464e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 17050 4500
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 246.1 | 246.1 | 246.1 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    150000   305.8614       700            0              0              350            0              0              350            0              0              12.094366      17.493674      17.493674      0              0             -1675.2031      0.0004683979 
+    160000   304.06695      691            9              0              346            4              0              345            5              0              11.994821     -27.51483      -27.51483       0              0.40897503    -1682.0242      0.00045941773
+    170000   305.7452       695            5              0              349            1              0              346            4              0              11.053074      3.4353383      3.4353383      0             -0.10370367    -1688.3676      0.00046127815
+    180000   287.76113      693            7              0              347            3              0              346            4              0              11.330217     -22.396137     -22.396137      0              0.18130568    -1693.1499      0.00045809088
+    190000   302.04984      691            9              0              346            4              0              345            5              0              11.401843      45.088376      45.088376      0              0.40825207    -1703.7731      0.00045536424
+    200000   287.28978      689            11             0              345            5              0              344            6              0              11.181336      9.7789186      9.7789186      0              0.049872389   -1708.9539      0.00045219885
+    210000   303.98841      689            11             0              345            5              0              344            6              0              11.505354      16.588147      16.588147      0              0.16779849    -1714.621       0.00045056473
+    220000   305.26784      684            16             0              342            8              0              342            8              0              11.02081       10.522482      10.522482      0              1.2303321     -1719.8888      0.00044579704
+    230000   297.81696      684            16             0              342            8              0              342            8              0              10.995332      14.551007      14.551007      0              0.062150737   -1724.3589      0.00044472324
+    240000   300.60632      687            13             0              342            8              0              345            5              0              10.80287       10.535252      10.535252      0              0.29177693    -1727.7766      0.00044570601
+    250000   306.95728      687            13             0              341            9              0              346            4              0              11.374663      3.8358627      3.8358627      0              1.7161644     -1731.8082      0.00044452945
+    260000   293.54897      684            16             0              343            7              0              341            9              0              11.022848      14.498026      14.498026      0              1.7317247     -1736.0527      0.00044172248
+    270000   313.24061      685            15             0              342            8              0              343            7              0              10.820413     -0.60543935    -0.60543935     0              0.030771901   -1738.9578      0.00044132119
+    280000   292.90651      683            17             0              341            9              0              342            8              0              11.015625     -5.7232027     -5.7232027      0              0.61750735    -1742.1257      0.00043912869
+    290000   286.25297      680            20             0              341            9              0              339            11             0              11.11618       42.731612      42.731612      0              1.4192015     -1747.0955      0.00043692552
+    300000   289.37541      678            22             0              341            9              0              337            13             0              11.144034      21.055076      21.055076      0              1.7307831     -1745.8788      0.00043492659
+    310000   295.60407      682            18             0              344            6              0              338            12             0              10.933409      43.012424      43.012424      0             -0.27054773    -1749.2357      0.00043767867
+    320000   295.75327      676            24             0              339            11             0              337            13             0              10.643142      24.746697      24.746697      0              0.28796058    -1749.7246      0.00043334372
+    330000   304.00286      680            20             0              341            9              0              339            11             0              10.754411      16.508344      16.508344      0              0.61705692    -1751.0497      0.00043541322
+    340000   296.75637      684            16             0              344            6              0              340            10             0              10.89789       22.737073      22.737073      0             -0.76953514    -1751.8139      0.00043790789
+    350000   287.02161      683            17             0              343            7              0              340            10             0              10.497378      18.344639      18.344639      0              1.1720667     -1755.342       0.0004362998 
+    360000   302.97492      675            25             0              337            13             0              338            12             0              11.188865      11.839527      11.839527      0              0.98982153    -1756.6509      0.00043073982
+    370000   302.0877       678            22             0              339            11             0              339            11             0              10.95436       2.2039395      2.2039395      0             -0.54311422    -1758.7114      0.00043195716
+    380000   303.11049      679            21             0              340            10             0              339            11             0              10.629098     -6.0462686     -6.0462686      0             -0.17046115    -1757.2892      0.00043278197
+    390000   304.68471      678            22             0              340            10             0              338            12             0              10.73659       15.126979      15.126979      0              0.024360078   -1759.8372      0.00043193456
+    400000   293.20205      674            26             0              340            10             0              334            16             0              10.791305      18.25613       18.25613       0             -0.023998161   -1761.1672      0.00042912263
+    410000   301.90237      674            26             0              339            11             0              335            15             0              10.606906      37.126696      37.126696      0             -0.6790376     -1762.3869      0.00042919341
+    420000   291.12958      675            25             0              340            10             0              335            15             0              10.232054      3.9337559      3.9337559      0              1.5131768     -1764.0854      0.00042839363
+    430000   308.17345      673            27             0              339            11             0              334            16             0              10.982833      6.8077296      6.8077296      0              1.6233216     -1763.4929      0.00042769756
+    440000   310.33513      674            26             0              341            9              0              333            17             0              10.898017      8.6505681      8.6505681      0              1.4056259     -1764.4902      0.00042845047
+    450000   301.81008      675            25             0              342            8              0              333            17             0              10.480664      9.6522434      9.6522434      0              1.6885724     -1765.0165      0.00042865322
+    460000   293.2937       672            28             0              339            11             0              333            17             0              10.73195       10.333197      10.333197      0              2.8742765     -1764.3658      0.00042691886
+    470000   306.81289      671            29             0              339            11             0              332            18             0              10.36475       15.165142      15.165142      0              3.3991855     -1764.8729      0.0004262544 
+    480000   296.04027      666            34             0              339            11             0              327            23             0              10.509244      9.8381115      9.8381115      0              0.84327189    -1763.9856      0.00042340492
+    490000   310.11086      667            33             0              339            11             0              328            22             0              10.766189      10.656219      10.656219      0              1.1074394     -1763.1104      0.00042405067
+    500000   307.12652      660            40             0              336            14             0              324            26             0              10.209054      9.4587035      9.4587035      0              2.7218304     -1761.3523      0.00041978045
+    510000   300.88284      665            35             0              336            14             0              329            21             0              10.506588      9.1859001      9.1859001      0              1.0040236     -1760.4557      0.00042301985
+    520000   299.35389      661            39             0              333            17             0              328            22             0              10.311946      16.883586      16.883586      0              2.2938491     -1759.6514      0.00042118254
+    530000   305.1158       664            36             0              338            12             0              326            24             0              10.708734     -7.9514446     -7.9514446      0              2.8989795     -1758.97        0.00042278002
+    540000   291.4411       659            41             0              334            16             0              325            25             0              10.351461     -10.180089     -10.180089      0              0.42633603    -1756.5978      0.0004201206 
+    550000   283.19653      660            40             0              332            18             0              328            22             0              10.266086     -3.6415151     -3.6415151      0              3.3651222     -1754.8933      0.00042129248
+    560000   317.07537      661            39             0              332            18             0              329            21             0              10.444598      7.5477308      7.5477308      0             -0.82665829    -1755.3016      0.00042204795
+    570000   296.44466      659            41             0              332            18             0              327            23             0              10.315328      8.7443814      8.7443814      0              3.7966955     -1753.3433      0.00042126442
+    580000   283.7922       658            42             0              331            19             0              327            23             0              10.613611      0.090235547    0.090235547    0              1.8303537     -1750.4172      0.00042116231
+    590000   295.00754      657            43             0              331            19             0              326            24             0              10.768109      0.54878728     0.54878728     0              0.28959071    -1747.6338      0.00042139365
+    600000   306.63409      656            44             0              329            21             0              327            23             0              10.617828      24.604675      24.604675      0              0.77660724    -1745.5486      0.00042152802
+    610000   306.74165      658            42             0              329            21             0              329            21             0              10.771584      31.741847      31.741847      0              2.7082145     -1744.1179      0.00042329946
+    620000   302.06106      660            40             0              330            20             0              330            20             0              10.599307      18.947763      18.947763      0              3.6068224     -1742.5165      0.00042472711
+    630000   314.41904      658            42             0              330            20             0              328            22             0              10.447194      12.728905      12.728905      0             -0.070189626   -1739.395       0.00042407968
+    640000   307.88056      652            48             0              326            24             0              326            24             0              10.59375       14.231962      14.231962      0              3.0145363     -1736.7232      0.00042088914
+    650000   285.706        652            48             0              326            24             0              326            24             0              10.469702      8.980588       8.980588       0              1.5230335     -1734.2019      0.00042139968
+    660000   293.10777      653            47             0              326            24             0              327            23             0              10.372531     -0.33894222    -0.33894222     0             -0.62039492    -1731.342       0.00042256174
+    670000   300.45478      650            50             0              323            27             0              327            23             0              10.548915      11.557525      11.557525      0              0.46481435    -1730.6305      0.00042102516
+    680000   290.80965      649            51             0              325            25             0              324            26             0              10.422532      10.855112      10.855112      0              1.0795652     -1728.5534      0.00042086949
+    690000   305.73462      647            53             0              325            25             0              322            28             0              10.432589      7.6883752      7.6883752      0              0.87242835    -1726.8264      0.00041993096
+    700000   283.05352      647            53             0              324            26             0              323            27             0              10.367635      5.0060417      5.0060417      0              0.30591535    -1725.2193      0.0004202702 
+    710000   314.20947      647            53             0              325            25             0              322            28             0              11.058394      13.693813      13.693813      0              2.9253463     -1723.0998      0.00042095761
+    720000   290.67035      648            52             0              327            23             0              321            29             0              10.751902      7.8072754      7.8072754      0              2.1649117     -1720.6131      0.00042254562
+    730000   292.86392      649            51             0              328            22             0              321            29             0              10.625121      16.212802      16.212802      0             -0.34321373    -1718.5328      0.00042343223
+    740000   292.65576      651            49             0              327            23             0              324            26             0              10.568294      11.848306      11.848306      0              1.4102523     -1717.0676      0.00042501353
+    750000   310.08447      650            50             0              327            23             0              323            27             0              10.58327      -14.01247      -14.01247       0              5.0092802     -1715.1901      0.00042431332
+    760000   293.35533      649            51             0              325            25             0              324            26             0              10.535795     -0.95633624    -0.95633624     0              1.8979879     -1716.1205      0.00042417179
+    770000   300.89133      646            54             0              324            26             0              322            28             0              10.724169      13.934549      13.934549      0              0.41231361    -1716.5156      0.00042192609
+    780000   305.51812      643            57             0              322            28             0              321            29             0              10.604834     -6.6291679     -6.6291679      0              1.9474837     -1715.6328      0.00041977999
+    790000   296.58912      644            56             0              323            27             0              321            29             0              10.658405      6.1200287      6.1200287      0             -0.61811952    -1715.1397      0.0004208041 
+    800000   290.42905      644            56             0              322            28             0              322            28             0              10.145679      0.65416212     0.65416212     0              1.7849869     -1713.029       0.00042121547
+    810000   286.79225      642            58             0              321            29             0              321            29             0              10.42668       44.629207      44.629207      0              1.074674      -1713.5934      0.00042063313
+    820000   285.87646      645            55             0              323            27             0              322            28             0              10.246186      35.190449      35.190449      0              1.8021446     -1714.2783      0.00042224291
+    830000   284.58561      645            55             0              324            26             0              321            29             0              10.322822      23.322475      23.322475      0              0.22764026    -1712.1142      0.000422543  
+    840000   314.82333      644            56             0              320            30             0              324            26             0              10.608788     -0.42491559    -0.42491559     0              1.8071222     -1708.958       0.00042207371
+    850000   293.57991      642            58             0              319            31             0              323            27             0              10.129822      32.328167      32.328167      0              3.0373366     -1709.515       0.0004213962 
+    860000   296.14261      638            62             0              317            33             0              321            29             0              10.02556      -8.5101509     -8.5101509      0              3.2506143     -1706.9094      0.00041860835
+    870000   303.79028      640            60             0              319            31             0              321            29             0              10.695414     -6.7051379     -6.7051379      0              4.4936982     -1702.7593      0.00042098009
+    880000   295.45458      637            63             0              317            33             0              320            30             0              10.726989      30.820456      30.820456      0              2.9127938     -1701.2243      0.00042012663
+    890000   305.3597       635            65             0              316            34             0              319            31             0              10.474528      3.6394886      3.6394886      0              2.7229669     -1697.8428      0.00041910554
+    900000   305.5447       633            67             0              317            33             0              316            34             0              10.490914     -3.0612182     -3.0612182      0              2.9019924     -1693.8229      0.00041864531
+    910000   292.739        629            71             0              315            35             0              314            36             0              10.1737        20.384783      20.384783      0              2.7255064     -1693.1006      0.00041663925
+    920000   309.58274      635            65             0              317            33             0              318            32             0              10.872031      8.7817302      8.7817302      0              3.7647395     -1690.2165      0.00042110081
+    930000   295.79749      638            62             0              315            35             0              323            27             0              10.314644      20.789882      20.789882      0             -0.10481882    -1690.6384      0.00042322531
+    940000   312.06791      637            63             0              315            35             0              322            28             0              11.201453      4.4875062      4.4875062      0              10.566051     -1688.7356      0.00042271188
+    950000   279.53461      633            67             0              313            37             0              320            30             0              10.438398      21.61965       21.61965       0              4.391787      -1687.2468      0.00042077059
+    960000   304.30084      633            67             0              313            37             0              320            30             0              10.477032      19.903997      19.903997      0              3.6383014     -1684.8386      0.00042133868
+    970000   301.73062      634            66             0              314            36             0              320            30             0              10.396102      5.8899142      5.8899142      0             -0.40399454    -1683.6669      0.00042201698
+    980000   286.02202      632            68             0              314            36             0              318            32             0              10.534285      14.120701      14.120701      0             -0.036493778   -1682.4         0.00042116781
+    990000   298.96205      634            66             0              314            36             0              320            30             0              10.484161     -3.1019805     -3.1019805      0              4.2583987     -1680.9288      0.00042252411
+   1000000   298.21592      631            69             0              313            37             0              318            32             0              10.34425       9.6289545      9.6289545      0             -1.2130527     -1680.0923      0.00042098963
+   1010000   298.20776      629            71             0              310            40             0              319            31             0              10.491165      13.44715       13.44715       0              4.3750173     -1677.8536      0.00042029245
+   1020000   319.59954      625            75             0              311            39             0              314            36             0              10.51948       9.2489845      9.2489845      0              0.073485401   -1675.7632      0.00041805745

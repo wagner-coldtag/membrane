@@ -1,0 +1,782 @@
+
+# ================= EXECUÇÃO =================
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+
+- GPU package (short-range, long-range and three-body potentials): doi:10.1016/j.cpc.2010.12.021, doi:10.1016/j.cpc.2011.10.012, doi:10.1016/j.cpc.2013.08.002, doi:10.1016/j.commatsci.2014.10.068, doi:10.1016/j.cpc.2016.10.020, doi:10.3233/APC200086
+
+@Article{Brown11,
+ author = {W. M. Brown and P. Wang and S. J. Plimpton and A. N. Tharrington},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers---Short Range Forces},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2011,
+ volume =  182,
+ pages =   {898--911},
+ doi =     {10.1016/j.cpc.2010.12.021}
+}
+
+@Article{Brown12,
+ author = {W. M. Brown and A. Kohlmeyer and S. J. Plimpton and A. N. Tharrington},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers - Particle-Particle Particle-Mesh},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2012,
+ volume =  183,
+ doi =     {10.1016/j.cpc.2011.10.012},
+ pages =   {449--459}
+}
+
+@Article{Brown13,
+ author = {W. M. Brown and Y. Masako},
+ title = {Implementing Molecular Dynamics on Hybrid High Performance Computers---Three-Body Potentials},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2013,
+ volume =  184,
+ pages =   {2785--2793},
+ doi =     {10.1016/j.cpc.2013.08.002},
+}
+
+@Article{Trung15,
+ author = {T. D. Nguyen and S. J. Plimpton},
+ title = {Accelerating Dissipative Particle Dynamics Simulations for Soft Matter Systems},
+ journal = {Comput.\ Mater.\ Sci.},
+ year =    2015,
+ doi =     {10.1016/j.commatsci.2014.10.068},
+ volume =  100,
+ pages =   {173--180}
+}
+
+@Article{Trung17,
+ author = {T. D. Nguyen},
+ title = {{GPU}-Accelerated {T}ersoff Potentials for Massively Parallel
+    Molecular Dynamics Simulations},
+ journal = {Comput.\ Phys.\ Commun.},
+ year =    2017,
+ doi =     {10.1016/j.cpc.2016.10.020},
+ volume =  212,
+ pages =   {113--122}
+}
+
+@inproceedings{Nikolskiy19,
+ author = {V. Nikolskiy and V. Stegailov},
+ title = {{GPU} Acceleration of Four-Site Water Models in {LAMMPS}},
+ booktitle = {Proceedings of the International Conference on Parallel
+    Computing (ParCo 2019), Prague, Czech Republic},
+ doi =     {10.3233/APC200086},
+ year =    2019
+}
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 121.2 | 121.2 | 121.2 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+         0   298.45498      700            0              0              350            0              0              350            0              0              0              0              0              0              0             -1300           0            
+     10000   316.67963      700            0              0              350            0              0              350            0              0              11.456175      9.5058992      9.5058992      0              0             -1311.9006      0.0004653371 
+     20000   299.55328      700            0              0              350            0              0              350            0              0              10.964498      20.767259      20.767259      0              0             -1319.6761      0.00046290777
+     25000   301.35021      700            0              0              350            0              0              350            0              0              11.437999      9.1791692      9.1791692      0              0             -1321.6096      0.00046190434
+Loop time of 950.116 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.547 ns/day, 5.278 hours/ns, 26.313 timesteps/s, 653.578 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 43.938     | 43.938     | 43.938     |   0.0 |  4.62
+Bond    | 134.46     | 134.46     | 134.46     |   0.0 | 14.15
+Kspace  | 415.26     | 415.26     | 415.26     |   0.0 | 43.71
+Neigh   | 0.096209   | 0.096209   | 0.096209   |   0.0 |  0.01
+Comm    | 17.348     | 17.348     | 17.348     |   0.0 |  1.83
+Output  | 0.068938   | 0.068938   | 0.068938   |   0.0 |  0.01
+Modify  | 331.18     | 331.18     | 331.18     |   0.0 | 34.86
+Other   |            | 7.753      |            |       |  0.82
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         102051 ave      102051 max      102051 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 1709
+Dangerous builds = 0
+unfix fcontrolL
+timestep 2
+
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     25000   301.35021      700            0              0              350            0              0              350            0              0              11.437999      9.1791692      9.1791692      0              0             -1321.6096      0.00046190434
+     30000   313.64719      700            0              0              350            0              0              350            0              0              11.693381      29.565655      29.565655      0              0             -1321.6096      0.00046192733
+     40000   306.52878      700            0              0              350            0              0              350            0              0              11.551377      33.034035      33.034035      0              0             -1321.6096      0.00046192733
+     50000   287.02794      700            0              0              350            0              0              350            0              0              11.601575     -13.330924     -13.330924      0              0             -1321.6096      0.00046192733
+Loop time of 918.193 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.705 ns/day, 5.101 hours/ns, 27.227 timesteps/s, 676.301 katom-step/s
+99.1% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 39.319     | 39.319     | 39.319     |   0.0 |  4.28
+Bond    | 133.17     | 133.17     | 133.17     |   0.0 | 14.50
+Kspace  | 391.8      | 391.8      | 391.8      |   0.0 | 42.67
+Neigh   | 0.046594   | 0.046594   | 0.046594   |   0.0 |  0.01
+Comm    | 15.959     | 15.959     | 15.959     |   0.0 |  1.74
+Output  | 0.065047   | 0.065047   | 0.065047   |   0.0 |  0.01
+Modify  | 330.12     | 330.12     | 330.12     |   0.0 | 35.95
+Other   |            | 7.708      |            |       |  0.84
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         101992 ave      101992 max      101992 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 824
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     50000   287.02794      700            0              0              350            0              0              350            0              0              11.601575     -13.330924     -13.330924      0              0             -1321.6096      0.00046192733
+     60000   311.08401      700            0              0              350            0              0              350            0              0              11.478017      40.58168       40.58168       0              0             -1331.0451      0.00045949375
+     70000   287.60185      700            0              0              350            0              0              350            0              0              11.453059     -16.888625     -16.888625      0              0             -1335.0811      0.00045652265
+     75000   308.53217      700            0              0              350            0              0              350            0              0              11.586713      18.745493      18.745493      0              0             -1340.5495      0.0004556294 
+Loop time of 916.699 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.713 ns/day, 5.093 hours/ns, 27.272 timesteps/s, 677.403 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 39.377     | 39.377     | 39.377     |   0.0 |  4.30
+Bond    | 133.45     | 133.45     | 133.45     |   0.0 | 14.56
+Kspace  | 389.98     | 389.98     | 389.98     |   0.0 | 42.54
+Neigh   | 0.047347   | 0.047347   | 0.047347   |   0.0 |  0.01
+Comm    | 15.949     | 15.949     | 15.949     |   0.0 |  1.74
+Output  | 0.065674   | 0.065674   | 0.065674   |   0.0 |  0.01
+Modify  | 330.14     | 330.14     | 330.14     |   0.0 | 36.01
+Other   |            | 7.692      |            |       |  0.84
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         102134 ave      102134 max      102134 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 834
+Dangerous builds = 0
+unfix fcontrolL
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+     75000   308.53217      700            0              0              350            0              0              350            0              0              11.586713      18.745493      18.745493      0              0             -1340.5495      0.0004556294 
+     80000   303.014        700            0              0              350            0              0              350            0              0              11.121558      6.7443082      6.7443082      0              0             -1340.5495      0.00045539125
+     90000   290.13785      700            0              0              350            0              0              350            0              0              10.977537      7.1926336      7.1926336      0              0             -1340.5495      0.00045539125
+    100000   308.12759      700            0              0              350            0              0              350            0              0              11.466559      41.562781      41.562781      0              0             -1340.5495      0.00045539125
+Loop time of 924.547 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.673 ns/day, 5.136 hours/ns, 27.040 timesteps/s, 671.654 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 38.926     | 38.926     | 38.926     |   0.0 |  4.21
+Bond    | 133.29     | 133.29     | 133.29     |   0.0 | 14.42
+Kspace  | 398.49     | 398.49     | 398.49     |   0.0 | 43.10
+Neigh   | 0.049152   | 0.049152   | 0.049152   |   0.0 |  0.01
+Comm    | 15.872     | 15.872     | 15.872     |   0.0 |  1.72
+Output  | 0.079299   | 0.079299   | 0.079299   |   0.0 |  0.01
+Modify  | 330.11     | 330.11     | 330.11     |   0.0 | 35.70
+Other   |            | 7.735      |            |       |  0.84
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         102014 ave      102014 max      102014 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 752
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    100000   308.12759      700            0              0              350            0              0              350            0              0              11.466559      41.562781      41.562781      0              0             -1340.5495      0.00045539125
+    110000   302.18399      700            0              0              350            0              0              350            0              0              11.477462      47.572348      47.572348      0              0             -1347.238       0.00045414179
+    120000   291.0001       700            0              0              350            0              0              350            0              0              11.752743     -35.418825     -35.418825      0              0             -1350.5468      0.00045080064
+    125000   292.25172      700            0              0              350            0              0              350            0              0              11.103007     -19.890687     -19.890687      0              0             -1350.2233      0.00045132326
+Loop time of 971.862 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.445 ns/day, 5.399 hours/ns, 25.724 timesteps/s, 638.954 katom-step/s
+98.8% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 39.966     | 39.966     | 39.966     |   0.0 |  4.11
+Bond    | 140.24     | 140.24     | 140.24     |   0.0 | 14.43
+Kspace  | 432.13     | 432.13     | 432.13     |   0.0 | 44.46
+Neigh   | 0.045621   | 0.045621   | 0.045621   |   0.0 |  0.00
+Comm    | 16.092     | 16.092     | 16.092     |   0.0 |  1.66
+Output  | 0.18984    | 0.18984    | 0.18984    |   0.0 |  0.02
+Modify  | 335.49     | 335.49     | 335.49     |   0.0 | 34.52
+Other   |            | 7.706      |            |       |  0.79
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         102136 ave      102136 max      102136 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 789
+Dangerous builds = 0
+unfix fcontrolL
+run 25000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    125000   292.25172      700            0              0              350            0              0              350            0              0              11.103007     -19.890687     -19.890687      0              0             -1350.2233      0.00045132326
+    130000   310.35496      700            0              0              350            0              0              350            0              0              11.301884      45.580041      45.580041      0              0             -1350.2233      0.00045212374
+    140000   307.59002      700            0              0              350            0              0              350            0              0              11.245241      46.120867      46.120867      0              0             -1350.2233      0.00045212374
+    150000   296.06093      700            0              0              350            0              0              350            0              0              10.982999      6.2598561      6.2598561      0              0             -1350.2233      0.00045212374
+Loop time of 1015.93 on 1 procs for 25000 steps with 24839 atoms
+
+Performance: 4.252 ns/day, 5.644 hours/ns, 24.608 timesteps/s, 611.236 katom-step/s
+98.5% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 40.705     | 40.705     | 40.705     |   0.0 |  4.01
+Bond    | 146.54     | 146.54     | 146.54     |   0.0 | 14.42
+Kspace  | 463.27     | 463.27     | 463.27     |   0.0 | 45.60
+Neigh   | 0.047717   | 0.047717   | 0.047717   |   0.0 |  0.00
+Comm    | 16.281     | 16.281     | 16.281     |   0.0 |  1.60
+Output  | 0.0741     | 0.0741     | 0.0741     |   0.0 |  0.01
+Modify  | 341.25     | 341.25     | 341.25     |   0.0 | 33.59
+Other   |            | 7.766      |            |       |  0.76
+
+Nlocal:          24839 ave       24839 max       24839 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         101996 ave      101996 max      101996 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.1010105
+Neighbor list builds = 813
+Dangerous builds = 0
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP ${P_objetivo} control_wall
+fix fcontrolL all controller 100 0.0002 2 0 0 v_deltaP 10 control_wall
+unfix wallSb
+#include loop.lammps
+restart 250000 poly.restart
+
+run 2500000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.09062774
+  grid = 288 8 8
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.037504585
+  estimated relative force accuracy = 0.00011294394
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 49517 18432
+Generated 36 of 36 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1052)
+Per MPI rank memory allocation (min/avg/max) = 142.4 | 142.4 | 142.4 Mbytes
+   Step          Temp           v_na           v_ns           v_nz         v_na_co2       v_ns_co2       v_nz_co2       v_na_ch4       v_ns_ch4       v_nz_ch4       f_Pcalc        v_deltaP      f_press_na     f_press_nz     f_press_ns   v_control_wall    f_vcalc    
+    150000   296.06093      700            0              0              350            0              0              350            0              0              10.982999      6.2598561      6.2598561      0              0             -1350.2233      0.00045212374
+    160000   296.11694      692            8              0              346            4              0              346            4              0              11.091332      11.701509      11.701509      0              2.4027781     -1355.0725      0.00044539959
+    170000   295.01824      688            12             0              345            5              0              343            7              0              11.00401       13.418097      13.418097      0             -0.071600523   -1358.0693      0.00044189106
+    180000   299.35746      688            12             0              346            4              0              342            8              0              11.122643      13.187845      13.187845      0              1.2294695     -1360.4748      0.00044110246
+    190000   297.07187      689            11             0              346            4              0              343            7              0              11.208116      15.509153      15.509153      0              0.93970467    -1362.7619      0.00044106119
+    200000   296.02091      686            14             0              343            7              0              343            7              0              10.923887      13.066768      13.066768      0              2.3830705     -1364.4279      0.00043854067
+    210000   291.74871      685            15             0              345            5              0              340            10             0              11.24356       25.236413      25.236413      0              4.9419414     -1366.4902      0.00043755171
+    220000   296.16747      685            15             0              343            7              0              342            8              0              10.718626     -0.48533286    -0.48533286     0              1.5037303     -1367.604       0.00043653612
+    230000   298.92704      683            17             0              343            7              0              340            10             0              10.765532      9.1038547      9.1038547      0              1.267067      -1370.3636      0.00043462781
+    240000   295.52122      680            20             0              340            10             0              340            10             0              10.590821      9.7961308      9.7961308      0              1.18625       -1371.0411      0.00043252215
+    250000   303.84533      680            20             0              342            8              0              338            12             0              10.8591       -11.567904     -11.567904      0              0.89600663    -1371.8581      0.00043172553
+    260000   300.02369      679            21             0              341            9              0              338            12             0              10.812439      14.911918      14.911918      0              0.98128186    -1373.4719      0.00043124929
+    270000   300.21         676            24             0              340            10             0              336            14             0              10.474189     -6.6303867     -6.6303867      0              0.65655493    -1372.8791      0.00042899017
+    280000   296.94224      667            33             0              337            13             0              330            20             0              10.494445      15.117613      15.117613      0              2.4204951     -1373.0794      0.00042329041
+    290000   297.66829      671            29             0              340            10             0              331            19             0              10.694318      22.499849      22.499849      0              2.5816343     -1373.5695      0.00042587559
+    300000   301.75007      667            33             0              338            12             0              329            21             0              10.501508      8.9387596      8.9387596      0              3.0568329     -1370.0276      0.00042454636
+    310000   305.4801       669            31             0              339            11             0              330            20             0              11.028276      0.012421198    0.012421198    0              3.7054901     -1367.5287      0.00042637558
+    320000   306.50513      664            36             0              338            12             0              326            24             0              10.694226     -12.001717     -12.001717      0              1.6993423     -1365.5979      0.00042404434
+    330000   305.48795      666            34             0              339            11             0              327            23             0              10.576253      17.868651      17.868651      0              0.85528249    -1366.8614      0.00042511567
+    340000   306.92757      663            37             0              337            13             0              326            24             0              10.86304      -3.3584262     -3.3584262      0              4.5793081     -1365.3362      0.00042360024
+    350000   302.25892      663            37             0              336            14             0              327            23             0              10.870919      14.392398      14.392398      0              1.6405093     -1365.1758      0.00042327997
+    360000   293.34803      663            37             0              336            14             0              327            23             0              10.853022      14.646016      14.646016      0              1.9131819     -1363.3472      0.00042421331
+    370000   297.21814      663            37             0              335            15             0              328            22             0              10.677964      19.885236      19.885236      0              1.0084795     -1361.1846      0.00042501957
+    380000   296.28197      660            40             0              332            18             0              328            22             0              10.306692      12.853278      12.853278      0              1.6081441     -1360.0147      0.00042328564
+    390000   293.48767      656            44             0              329            21             0              327            23             0              10.393149      10.02002       10.02002       0              1.9223902     -1357.6291      0.00042139033
+    400000   288.98768      658            42             0              327            23             0              331            19             0              10.181618     -0.012763959   -0.012763959    0              2.9786261     -1354.395       0.00042343451
+    410000   295.10036      656            44             0              327            23             0              329            21             0              10.494127      6.7013613      6.7013613      0              0.38825683    -1353.7558      0.00042305581
+    420000   297.97429      652            48             0              325            25             0              327            23             0              10.633793      9.5523878      9.5523878      0              1.4289975     -1351.3676      0.00042075266
+    430000   290.86893      649            51             0              325            25             0              324            26             0              10.547957      13.775966      13.775966      0             -0.94203521    -1349.4638      0.00041951359
+    440000   288.70319      653            47             0              326            24             0              327            23             0              10.62087       7.4738264      7.4738264      0              3.3179442     -1345.7808      0.00042304572
+    450000   280.67824      651            49             0              324            26             0              327            23             0              10.399116      8.783653       8.783653       0              4.4013732     -1342.7997      0.00042254513
+    460000   295.64109      648            52             0              326            24             0              322            28             0              10.458903      6.6848539      6.6848539      0              1.1535112     -1338.1488      0.00042223583
+    470000   302.77177      646            54             0              323            27             0              323            27             0              10.842107      10.089798      10.089798      0              1.9356984     -1335.2772      0.00042192524
+    480000   295.47149      648            52             0              325            25             0              323            27             0              10.951635      6.4584649      6.4584649      0             -0.93051129    -1333.1956      0.00042380082
+    490000   293.98868      646            54             0              323            27             0              323            27             0              11.023817      11.100271      11.100271      0             -0.86009812    -1331.381       0.00042318755
+    500000   302.98419      646            54             0              323            27             0              323            27             0              10.21368       1.9290925      1.9290925      0              1.7643341     -1328.2614      0.00042394848
+    510000   294.81622      649            51             0              325            25             0              324            26             0              10.463683      11.818887      11.818887      0             -0.74980189    -1326.9937      0.0004265792 
+    520000   306.72251      643            57             0              320            30             0              323            27             0              10.789777      8.7344682      8.7344682      0              0.51315967    -1325.6842      0.00042256034
+    530000   302.60238      639            61             0              319            31             0              320            30             0              10.743609      12.889225      12.889225      0              2.6627476     -1324.006       0.00042181301
+    540000   311.84732      637            63             0              320            30             0              317            33             0              10.271108      6.0338881      6.0338881      0              5.6567957     -1320.8101      0.00042101583
+    550000   308.98191      638            62             0              323            27             0              315            35             0              10.530457      14.874833      14.874833      0              1.8840368     -1317.1261      0.00042264724
+    560000   300.16117      632            68             0              318            32             0              314            36             0              10.748814      14.532051      14.532051      0              3.6049901     -1312.5911      0.00042004045
+    570000   295.74387      634            66             0              319            31             0              315            35             0              10.120558      11.774663      11.774663      0              3.5162351     -1308.7677      0.00042299806
+    580000   307.78227      631            69             0              318            32             0              313            37             0              10.255285      3.132149       3.132149       0              0.88835761    -1304.1452      0.00042180122
+    590000   303.46421      626            74             0              317            33             0              309            41             0              10.38504       13.060881      13.060881      0              2.9549742     -1299.1948      0.0004203124 
+    600000   297.04909      630            70             0              318            32             0              312            38             0              10.465344      2.9440965      2.9440965      0              4.5443248     -1294.6933      0.00042399028
+    610000   287.82202      626            74             0              315            35             0              311            39             0              10.415658      26.008613      26.008613      0              0.90576743    -1291.2215      0.00042325249
+    620000   297.90865      625            75             0              313            37             0              312            38             0              10.307328      5.7423124      5.7423124      0              4.4860185     -1286.2296      0.00042368517
+    630000   311.21085      622            78             0              309            41             0              313            37             0              10.406034      0.42237782     0.42237782     0             -0.31924531    -1283.6547      0.00042174022
+    640000   296.06962      622            78             0              310            40             0              312            38             0              10.634509      11.236699      11.236699      0              11.093662     -1278.7562      0.00042426496
+    650000   300.90468      628            72             0              313            37             0              315            35             0              10.701677      3.3120137      3.3120137      0              2.9808225     -1275.6301      0.00042931153
+    660000   316.22299      631            69             0              314            36             0              317            33             0              11.219899     -12.937498     -12.937498      0              2.7630261     -1271.9769      0.0004320436 
+    670000   290.28127      628            72             0              313            37             0              315            35             0              10.780523      23.411902      23.411902      0              2.4550097     -1274.9255      0.00042942802
+    680000   298.36111      623            77             0              309            41             0              314            36             0              10.579456      15.911013      15.911013      0              4.0104665     -1273.0979      0.00042748533
+    690000   295.59624      623            77             0              310            40             0              313            37             0              10.687731      14.549676      14.549676      0              1.1006931     -1271.9934      0.00042729928
+    700000   292.79206      618            82             0              309            41             0              309            41             0              10.432707      11.024866      11.024866      0              2.3719957     -1270.5276      0.00042432727
+    710000   320.45598      623            77             0              310            40             0              313            37             0              10.764453      8.209385       8.209385       0              7.4136045     -1268.2309      0.00042854207
+    720000   293.62451      616            84             0              306            44             0              310            40             0              10.838697      10.981619      10.981619      0              1.4096169     -1265.9193      0.0004244333 
+    730000   302.48445      615            85             0              306            44             0              309            41             0              10.489973      7.682643       7.682643       0              5.2627331     -1262.9819      0.00042464254
+    740000   298.835        611            89             0              302            48             0              309            41             0              10.603045      1.4082808      1.4082808      0              4.700669      -1259.4434      0.0004234872 
+    750000   300.55966      615            85             0              302            48             0              313            37             0              10.542297      6.4421738      6.4421738      0              4.5924079     -1255.6028      0.00042758715
+    760000   288.00382      614            86             0              303            47             0              311            39             0              10.441371      12.552232      12.552232      0              2.9607085     -1252.7324      0.00042781656
+    770000   290.87931      612            88             0              302            48             0              310            40             0              10.646298      9.5889756      9.5889756      0              3.9035832     -1248.382       0.0004275726 
+    780000   289.12359      608            92             0              299            51             0              309            41             0              10.549023      7.3875748      7.3875748      0              4.6216095     -1244.0665      0.00042634764
+    790000   282.50412      601            99             0              295            55             0              306            44             0              10.558039      4.2278365      4.2278365      0             -2.7100775     -1240.2785      0.00042248891
+    800000   294.85224      599            101            0              295            55             0              304            46             0              10.77899       7.9541288      7.9541288      0              9.3032226     -1236.6969      0.00042240592
+    810000   291.82072      597            103            0              295            55             0              302            48             0              10.499357      14.46576       14.46576       0              2.1300929     -1232.2373      0.00042270041
+    820000   304.32414      600            100            0              296            54             0              304            46             0              10.753195      4.0153712      4.0153712      0              5.0774737     -1227.9159      0.00042544252
+    830000   298.1112       607            93             0              298            52             0              309            41             0              10.437495      14.187375      14.187375      0              2.433653      -1226.0239      0.0004311013 
+    840000   305.23106      599            101            0              294            56             0              305            45             0              10.359537      9.902231       9.902231       0              1.7091078     -1223.1193      0.00042752735
+    850000   295.35985      602            98             0              299            51             0              303            47             0              11.020614      5.5005802      5.5005802      0             -1.1132944     -1221.3533      0.00042979351
+    860000   294.57508      607            93             0              300            50             0              307            43             0              10.660752      9.4886639      9.4886639      0              0.78591661    -1220.5855      0.00043349961
+    870000   301.04112      605            95             0              297            53             0              308            42             0              10.745187      10.404859      10.404859      0              0.40901418    -1219.9656      0.00043256659
+    880000   297.94041      605            95             0              298            52             0              307            43             0              10.750347      18.341067      18.341067      0              2.944151      -1219.3014      0.00043302849
+    890000   306.16303      596            104            0              296            54             0              300            50             0              10.774584      10.173473      10.173473      0              3.3273843     -1217.2215      0.00042662171
+    900000   302.5265       599            101            0              297            53             0              302            48             0              11.016321      11.727874      11.727874      0              7.8670879     -1214.8645      0.00043011554
+    910000   298.36105      602            98             0              299            51             0              303            47             0              10.954152      7.4925624      7.4925624      0              2.0522415     -1212.0616      0.00043314978
+    920000   296.60783      597            103            0              300            50             0              297            53             0              10.536634      6.4461316      6.4461316      0              5.6017133     -1211.0327      0.00042921826
+    930000   306.54007      597            103            0              299            51             0              298            52             0              10.436307      1.5602743      1.5602743      0              3.4469254     -1210.4871      0.00042994293
+    940000   302.45729      595            105            0              297            53             0              298            52             0              10.777906      26.544893      26.544893      0              2.0888493     -1210.3231      0.0004292704 
+    950000   289.32127      597            103            0              296            54             0              301            49             0              10.677382      20.370283      20.370283      0              5.544637      -1210.6501      0.00042988705
+    960000   317.02028      599            101            0              296            54             0              303            47             0              10.874412      6.352151       6.352151       0              8.4403965     -1208.384       0.00043233714
+    970000   295.39764      599            101            0              296            54             0              303            47             0              10.88685       11.326073      11.326073      0             -0.15161456    -1207.8926      0.00043259099
+    980000   299.38501      597            103            0              294            56             0              303            47             0              10.719526      11.650515      11.650515      0              0.92336787    -1208.4214      0.00043096691
+    990000   307.61066      596            104            0              294            56             0              302            48             0              10.720494      17.382953      17.382953      0              2.314346      -1210.0974      0.00043013578
+   1000000   309.51355      593            107            0              291            59             0              302            48             0              10.659103      11.059086      11.059086      0              3.7503059     -1208.6834      0.00042726234
+   1010000   301.34365      596            104            0              294            56             0              302            48             0              10.790659      23.748943      23.748943      0              1.349214      -1208.5137      0.00042984234
+   1020000   297.27573      591            109            0              292            58             0              299            51             0              10.55353       5.3601833      5.3601833      0             -6.5951696     -1207.05        0.00042585203
+   1030000   313.74089      588            112            0              289            61             0              299            51             0              10.464141      2.5201371      2.5201371      0              10.197542     -1205.4262      0.00042526833
+   1040000   304.07196      583            117            0              286            64             0              297            53             0              10.653395      10.112293      10.112293      0              4.5193681     -1203.2747      0.00042296844
+   1050000   282.57788      584            116            0              283            67             0              301            49             0              10.504222      11.539052      11.539052      0              3.6001781     -1200.9296      0.00042414122
+   1060000   299.96495      582            118            0              284            66             0              298            52             0              10.800642      9.0684736      9.0684736      0              0.39595931    -1199.1351      0.00042332497
+   1070000   295.69805      582            118            0              284            66             0              298            52             0              10.788766      6.2847784      6.2847784      0              3.5428759     -1195.7784      0.00042443603
+   1080000   315.76672      584            116            0              285            65             0              299            51             0              10.649318      3.7390047      3.7390047      0              2.2837211     -1193.7123      0.00042655989
+   1090000   289.06512      586            114            0              286            64             0              300            50             0              10.556767      11.894418      11.894418      0              0.4858597     -1192.345       0.00042899582
+   1100000   300.94828      582            118            0              287            63             0              295            55             0              10.769004      10.848068      10.848068      0              2.9576546     -1190.8483      0.00042703713
+   1110000   296.41475      586            114            0              289            61             0              297            53             0              10.691434      14.434312      14.434312      0              2.0661719     -1188.4995      0.00042971864
+   1120000   313.81855      586            114            0              287            63             0              299            51             0              10.890849     -6.1657263     -6.1657263      0              4.9687136     -1183.991       0.00043113275
+   1130000   300.617        585            115            0              286            64             0              299            51             0              10.976262      6.8073836      6.8073836      0              0.15363337    -1183.0109      0.00043084457
+   1140000   294.44311      584            116            0              286            64             0              298            52             0              10.625186      28.29537       28.29537       0              7.814898      -1182.3307      0.00043138901
+   1150000   296.85212      585            115            0              284            66             0              301            49             0              10.593062      14.236533      14.236533      0              6.9157001     -1181.6458      0.00043255729
+   1160000   292.25552      580            120            0              282            68             0              298            52             0              10.960971      15.113473      15.113473      0              2.5205043     -1178.6798      0.00042957245
+   1170000   299.99301      581            119            0              284            66             0              297            53             0              10.975673      8.5774446      8.5774446      0              2.5196377     -1176.3747      0.00043077296
+   1180000   288.53053      580            120            0              283            67             0              297            53             0              11.105554      26.865305      26.865305      0             -4.7848702     -1174.735       0.00043143077
+   1190000   316.60376      575            125            0              282            68             0              293            57             0              10.742636      2.8478784      2.8478784      0              1.2203689     -1168.9259      0.00042859357
+   1200000   307.59461      570            130            0              282            68             0              288            62             0              10.662048     -16.93709      -16.93709       0              7.7687615     -1165.7136      0.00042574186
+   1210000   297.15103      571            129            0              281            69             0              290            60             0              10.58188      -2.2876747     -2.2876747      0              1.0483792     -1166.6244      0.00042636019
+   1220000   307.04231      571            129            0              284            66             0              287            63             0              10.641685      9.1648965      9.1648965      0              2.0520186     -1164.0225      0.00042663935
+   1230000   296.10049      570            130            0              286            64             0              284            66             0              10.744302      17.071791      17.071791      0              2.2121027     -1162.4768      0.00042813123
+   1240000   295.90904      571            129            0              284            66             0              287            63             0              10.525417      11.080783      11.080783      0              1.2842269     -1161.2994      0.00042924545
+   1250000   294.00505      570            130            0              283            67             0              287            63             0              10.593253      3.4030107      3.4030107      0             -0.41873934    -1159.9966      0.00042844077
+   1260000   295.06636      575            125            0              284            66             0              291            59             0              10.920681      14.156151      14.156151      0              4.5180769     -1158.3588      0.00043180718
+   1270000   278.14807      570            130            0              283            67             0              287            63             0              10.456588      17.359367      17.359367      0              1.9484434     -1158.5043      0.0004294077 
+   1280000   300.86162      569            131            0              282            68             0              287            63             0              10.387112      9.8616965      9.8616965      0             -1.427508      -1157.7957      0.00042822007
+   1290000   290.56156      567            133            0              278            72             0              289            61             0              10.786442      11.456126      11.456126      0             -4.4133054     -1157.2929      0.00042742099
+   1300000   295.91657      566            134            0              277            73             0              289            61             0              10.606107      11.714883      11.714883      0             -0.7335726     -1156.2566      0.00042673348
+   1310000   285.29454      565            135            0              279            71             0              286            64             0              10.608336     -2.1359839     -2.1359839      0              5.8300482     -1153.5956      0.00042669645
+   1320000   295.70192      562            138            0              275            75             0              287            63             0              10.698767      10.841255      10.841255      0              1.5146257     -1153.9357      0.00042532209
+   1330000   294.64059      562            138            0              271            79             0              291            59             0              10.69345       7.8100811      7.8100811      0              8.5782974     -1151.2683      0.00042502997
+   1340000   293.6442       557            143            0              271            79             0              286            64             0              10.948447      11.004317      11.004317      0              0.58291102    -1147.3901      0.00042371281
+   1350000   299.47971      557            143            0              272            78             0              285            65             0              10.418592      6.2652622      6.2652622      0              1.3517177     -1143.0922      0.00042475556
+   1360000   293.66869      562            138            0              276            74             0              286            64             0              10.847734      12.392763      12.392763      0             -1.3008128     -1141.3832      0.00042959634
+   1370000   298.32374      561            139            0              274            76             0              287            63             0              10.635363      9.4564787      9.4564787      0              0.26486776    -1138.9569      0.00042981926
+   1380000   300.63476      556            144            0              272            78             0              284            66             0              10.565088      10.063526      10.063526      0              2.1732861     -1136.6273      0.00042692881
+   1390000   306.46003      552            148            0              271            79             0              281            69             0              10.673528      9.2249186      9.2249186      0             -0.25733904    -1134.9885      0.00042433154
+   1400000   309.35143      555            145            0              274            76             0              281            69             0              10.627968      7.7408061      7.7408061      0              4.1008745     -1131.8578      0.00042768184
+   1410000   290.93595      559            141            0              279            71             0              280            70             0              10.531093      11.251394      11.251394      0              1.9170915     -1129.4041      0.00043183232
+   1420000   284.68139      551            149            0              276            74             0              275            75             0              10.394067      13.650236      13.650236      0              4.2547794     -1125.585       0.00042653681
+   1430000   303.55393      548            152            0              273            77             0              275            75             0              10.390744      7.1334929      7.1334929      0              0.88049562    -1121.8854      0.00042602897
+   1440000   301.67088      553            147            0              276            74             0              277            73             0              10.806539      6.4745934      6.4745934      0              1.9611152     -1118.9246      0.00043103518
+   1450000   304.24152      554            146            0              275            75             0              279            71             0              10.691297      0.027721651    0.027721651    0              7.3316562     -1118.2756      0.00043259109
+   1460000   300.85122      555            145            0              277            73             0              278            72             0              10.86935      -7.9070476     -7.9070476      0              1.6904732     -1116.2685      0.00043284222
+   1470000   299.30088      553            147            0              277            73             0              276            74             0              10.705379      11.510266      11.510266      0              2.1752838     -1116.9939      0.00043197644
+   1480000   312.04194      553            147            0              279            71             0              274            76             0              10.928231     -18.956041     -18.956041      0             -4.405155      -1113.2183      0.0004327615 
+   1490000   301.25907      551            149            0              278            72             0              273            77             0              10.234312      4.1297901      4.1297901      0              2.5523749     -1114.5098      0.00043162388
+   1500000   292.08005      553            147            0              279            71             0              274            76             0              10.780815      16.864503      16.864503      0              0.21669533    -1114.5723      0.00043304436
+   1510000   289.57128      549            151            0              274            76             0              275            75             0              10.706552      12.246189      12.246189      0             -1.907737      -1113.7148      0.00042940355
+   1520000   302.20877      552            148            0              277            73             0              275            75             0              10.691921      0.6485242      0.6485242      0              4.8429261     -1110.3725      0.00043200281
+   1530000   290.38617      547            153            0              274            76             0              273            77             0              10.614558      10.933207      10.933207      0              4.6004481     -1108.2407      0.0004309682 
+   1540000   292.65003      549            151            0              280            70             0              269            81             0              10.839996      9.7096199      9.7096199      0              6.8763664     -1106.9504      0.00043282817
+   1550000   303.73236      549            151            0              275            75             0              274            76             0              10.807907      10.724046      10.724046      0             -0.43095965    -1104.3705      0.00043369927
+   1560000   302.22333      542            158            0              274            76             0              268            82             0              10.57135       3.9235908      3.9235908      0              7.3553691     -1099.6574      0.0004301676 
+   1570000   299.67263      540            160            0              273            77             0              267            83             0              10.770035      12.089164      12.089164      0              3.8703408     -1096.3115      0.0004297502 
+   1580000   299.33701      540            160            0              271            79             0              269            81             0              10.638345      9.3296         9.3296         0              6.6093436     -1093.346       0.00043163683
+   1590000   308.46707      539            161            0              268            82             0              271            79             0              10.979644      10.623023      10.623023      0              2.7087088     -1092.769       0.00043032532
+   1600000   302.99105      538            162            0              266            84             0              272            78             0              10.615442      6.6279514      6.6279514      0              2.1979832     -1090.5905      0.00043028424
+   1610000   285.88478      539            161            0              269            81             0              270            80             0              10.880504      14.092651      14.092651      0              4.6660068     -1088.8502      0.00043198732
+   1620000   295.47442      539            161            0              271            79             0              268            82             0              10.929844      24.345747      24.345747      0             -0.82675173    -1086.0695      0.00043342379
+   1630000   297.13928      543            157            0              273            77             0              270            80             0              11.102024      6.0670475      6.0670475      0             -0.59920651    -1083.7691      0.00043758205
+   1640000   305.40311      543            157            0              274            76             0              269            81             0              11.046612      4.8285873      4.8285873      0              5.6865546     -1082.0391      0.00043807329
+   1650000   304.68912      543            157            0              274            76             0              269            81             0              10.937264      9.7000789      9.7000789      0              1.8665921     -1082.2672      0.00043755039
+   1660000   297.05775      545            155            0              273            77             0              272            78             0              11.004995      10.539956      10.539956      0             -1.1017223     -1085.5017      0.00043723578
+   1670000   303.01697      545            155            0              273            77             0              272            78             0              11.089765      1.8456631      1.8456631      0              3.4323787     -1086.9937      0.00043714886
+   1680000   298.76259      545            155            0              274            76             0              271            79             0              11.001398      5.2382378      5.2382378      0              1.1183817     -1087.1547      0.00043745002
+   1690000   287.4702       543            157            0              276            74             0              267            83             0              11.158544     -5.2770384     -5.2770384      0              2.4913875     -1089.373       0.00043498866
+   1700000   298.88003      543            157            0              272            78             0              271            79             0              10.815046      4.8045047      4.8045047      0              0.6777232     -1088.7933      0.00043454205
+   1710000   286.78478      544            156            0              274            76             0              270            80             0              10.506377      1.6630663      1.6630663      0              0.97295774    -1087.3555      0.0004361955 
+   1720000   293.29775      539            161            0              271            79             0              268            82             0              10.823035     -1.3472065     -1.3472065      0              1.0824131     -1088.7516      0.00043183213
+   1730000   315.08974      543            157            0              271            79             0              272            78             0              10.951488      18.606921      18.606921      0              6.0538161     -1090.6135      0.00043463228
+   1740000   306.38447      543            157            0              270            80             0              273            77             0              10.42837       15.963835      15.963835      0             -0.2370751     -1092.1795      0.00043392335
+   1750000   295.47198      537            163            0              270            80             0              267            83             0              0              0              0              0              0             -1089.3678      0            
+   1760000   302.59272      539            161            0              270            80             0              269            81             0              10.479689      1.8553238      1.8553238      0              0.15412717    -1088.5734      0.00043213284
+   1770000   297.52474      542            158            0              272            78             0              270            80             0              10.947105      26.732315      26.732315      0             -4.6820884     -1090.8517      0.00043398012
+   1780000   300.03776      544            156            0              272            78             0              272            78             0              10.971085      6.6517083      6.6517083      0             -2.5726565     -1089.3521      0.00043492229
+   1790000   295.53631      543            157            0              272            78             0              271            79             0              11.013175      9.2488344      9.2488344      0              1.5160447     -1089.3893      0.00043545497
+   1800000   282.39163      542            158            0              271            79             0              271            79             0              10.780711      28.480286      28.480286      0              1.3943361     -1089.6941      0.00043385717
+   1810000   297.43486      541            159            0              271            79             0              270            80             0              10.148724      16.504009      16.504009      0              1.08641       -1089.0414      0.00043359094
+   1820000   292.6699       536            164            0              268            82             0              268            82             0              10.916614      14.917037      14.917037      0              0.56712709    -1087.5007      0.0004301433 
+   1830000   303.35368      531            169            0              264            86             0              267            83             0              10.919132      1.2254538      1.2254538      0             -0.35919418    -1085.8772      0.0004264266 
+   1840000   296.4332       528            172            0              260            90             0              268            82             0              10.895036      7.389159       7.389159       0              2.4588952     -1084.6555      0.00042460094
+   1850000   315.23036      532            168            0              262            88             0              270            80             0              10.667937      7.9577579      7.9577579      0              1.147124      -1082.4198      0.00042902698
+   1860000   303.76104      533            167            0              264            86             0              269            81             0              10.7888        10.197718      10.197718      0              2.3753261     -1082.2569      0.00042961429
+   1870000   300.66783      539            161            0              264            86             0              275            75             0              11.191476      10.386018      10.386018      0              4.9711684     -1082.6059      0.00043436512
+   1880000   317.736        540            160            0              263            87             0              277            73             0              10.936456      10.512186      10.512186      0             -0.058970941   -1082.5348      0.00043484101
+   1890000   282.15253      537            163            0              262            88             0              275            75             0              10.905548      4.6433512      4.6433512      0              1.8527563     -1083.4571      0.00043222913
+   1900000   286.32819      531            169            0              261            89             0              270            80             0              10.42556       6.4666477      6.4666477      0             -0.020393954   -1084.2009      0.00042606959
+   1910000   289.69656      534            166            0              264            86             0              270            80             0              10.76895       6.1748384      6.1748384      0             -1.718578      -1083.0897      0.00042973536
+   1920000   299.57058      531            169            0              260            90             0              271            79             0              10.719331      21.243177      21.243177      0              5.5119162     -1083.6148      0.00042708901
+   1930000   299.25212      529            171            0              260            90             0              269            81             0              10.637365      3.1323401      3.1323401      0              0.61716161    -1080.5278      0.00042793913
+   1940000   281.75798      529            171            0              261            89             0              268            82             0              10.146567     -0.24747215    -0.24747215     0              0.75714798    -1081.3471      0.00042566933
+   1950000   310.7275       529            171            0              260            90             0              269            81             0              10.389449      20.223321      20.223321      0              3.1436649     -1081.9588      0.00042660662
+   1960000   295.80904      528            172            0              258            92             0              270            80             0              10.048434      15.222819      15.222819      0             -4.591252      -1082.0416      0.00042517368
+   1970000   299.12297      525            175            0              259            91             0              266            84             0              10.430887      13.734214      13.734214      0              3.6425174     -1081.5366      0.00042364745
+   1980000   301.57921      531            169            0              262            88             0              269            81             0              10.862057      7.9916397      7.9916397      0             -2.1910458     -1081.1101      0.00042872569
+   1990000   302.4782       531            169            0              261            89             0              270            80             0              10.464778      13.038304      13.038304      0             -2.1559748     -1082.4969      0.00042859352
+   2000000   296.49857      531            169            0              263            87             0              268            82             0              10.591857      7.6167237      7.6167237      0              2.3498538     -1079.9522      0.00042888345
+   2010000   297.82808      525            175            0              259            91             0              266            84             0              10.272292      5.5965041      5.5965041      0              0.79117165    -1079.4093      0.00042456708
+   2020000   308.26025      526            174            0              260            90             0              266            84             0              10.840882      11.417094      11.417094      0             -5.3396496     -1078.6884      0.00042357906
+   2030000   308.98607      521            179            0              258            92             0              263            87             0              10.76955       8.3121475      8.3121475      0              6.1754153     -1078.0043      0.00042095074
+   2040000   281.95862      513            187            0              255            95             0              258            92             0              10.341012      9.2309375      9.2309375      0             -1.9760255     -1076.1981      0.00041558341
+   2050000   300.86913      519            181            0              258            92             0              261            89             0              10.528271      7.3860669      7.3860669      0             -3.8441391     -1074.9433      0.00042154624
+   2060000   287.80252      520            180            0              255            95             0              265            85             0              10.26142       14.981598      14.981598      0             -1.8998338     -1074.9154      0.00042317634
+   2070000   301.47438      517            183            0              254            96             0              263            87             0              10.687398      27.680312      27.680312      0              1.5357162     -1075.0212      0.0004204884 
+   2080000   295.57909      517            183            0              254            96             0              263            87             0              10.324776     -1.9993778     -1.9993778      0              0.1960914     -1071.9071      0.00042041295
+   2090000   307.07802      514            186            0              250            100            0              264            86             0              10.574923      15.060468      15.060468      0              4.0019424     -1071.1516      0.00041946262
+   2100000   310.64631      512            188            0              249            101            0              263            87             0              10.569044      3.592862       3.592862       0             -3.598273      -1070.0525      0.0004174966 
+   2110000   298.0013       505            195            0              244            106            0              261            89             0              10.15741       6.6051239      6.6051239      0              2.2104637     -1069.2546      0.00041255176
+   2120000   294.85328      508            192            0              248            102            0              260            90             0              10.319927      5.4814182      5.4814182      0              3.5264491     -1066.4815      0.0004160201 
+   2130000   292.65448      505            195            0              246            104            0              259            91             0              10.378224      16.153353      16.153353      0              7.9390524     -1062.9163      0.00041538871
+   2140000   301.69198      503            197            0              243            107            0              260            90             0              10.254195     -10.606604     -10.606604      0              4.3530866     -1057.1134      0.0004148011 
+   2150000   300.85331      505            195            0              245            105            0              260            90             0              10.641685      8.612595       8.612595       0              4.5386443     -1054.888       0.00041768926
+   2160000   309.09619      509            191            0              246            104            0              263            87             0              10.445471      14.934632      14.934632      0             -0.38886632    -1052.0473      0.00042227298
+   2170000   283.81605      504            196            0              244            106            0              260            90             0              9.8705452      11.061498      11.061498      0              0.011089593   -1051.6365      0.00041816515
+   2180000   317.45445      504            196            0              243            107            0              261            89             0              10.844491     -1.7535693     -1.7535693      0              5.4790188     -1047.1599      0.0004195448 
+   2190000   304.23914      502            198            0              241            109            0              261            89             0              10.232391      9.1762323      9.1762323      0              0.15752655    -1044.4799      0.00042052414
+   2200000   293.64538      505            195            0              246            104            0              259            91             0              10.84375       2.7789982      2.7789982      0              4.3879829     -1042.2118      0.00042252222
+   2210000   291.15331      498            202            0              241            109            0              257            93             0              10.445281      5.654456       5.654456       0              5.066137      -1040.0583      0.00041742902
+   2220000   313.64946      493            207            0              240            110            0              253            97             0              10.262128      7.1743311      7.1743311      0              0.25252399    -1038.5858      0.00041406454
+   2230000   287.18674      497            203            0              243            107            0              254            96             0              10.637496      12.274092      12.274092      0             -4.7076725     -1034.1944      0.00041936533
+   2240000   291.82112      495            205            0              243            107            0              252            98             0              10.582931      12.534465      12.534465      0              4.2292057     -1031.7046      0.00041790967
+   2250000   290.5977       499            201            0              243            107            0              256            94             0              10.345299      5.2637489      5.2637489      0              3.6102163     -1028.1408      0.0004245614 
+   2260000   295.35696      498            202            0              244            106            0              254            96             0              10.548602      8.4569187      8.4569187      0              0.7266178     -1024.6951      0.00042398633
+   2270000   303.63285      496            204            0              242            108            0              254            96             0              10.193612      13.923111      13.923111      0             -0.63165622    -1024.7592      0.00042292317
+   2280000   307.55531      492            208            0              235            115            0              257            93             0              10.395514      6.8023321      6.8023321      0              3.5564659     -1021.3708      0.00042018932
+   2290000   308.56539      499            201            0              241            109            0              258            92             0              10.8444        7.0973029      7.0973029      0              3.2401225     -1019.8706      0.00042680547
+   2300000   283.33937      502            198            0              242            108            0              260            90             0              10.449482      14.454408      14.454408      0              0.17985335    -1019.4117      0.0004302075 
+   2310000   306.49475      498            202            0              240            110            0              258            92             0              10.947092      14.188886      14.188886      0             -6.355763      -1018.5764      0.00042611344
+   2320000   308.85669      500            200            0              242            108            0              258            92             0              10.528859      9.5078559      9.5078559      0              2.4964989     -1017.0081      0.00042815882
+   2330000   302.54467      499            201            0              240            110            0              259            91             0              10.573146      15.267623      15.267623      0              0.83155164    -1015.3629      0.00042885126
+   2340000   293.41068      491            209            0              239            111            0              252            98             0              10.831672      9.7183978      9.7183978      0              3.8005963     -1010.5233      0.00042319992
+   2350000   296.03395      494            206            0              241            109            0              253            97             0              10.928412      9.0491851      9.0491851      0              4.4649367     -1006.2082      0.00042709408
+   2360000   286.96579      486            214            0              236            114            0              250            100            0              10.070762      6.2249522      6.2249522      0              0.53213711    -1003.1183      0.00042283725
+   2370000   290.82779      487            213            0              238            112            0              249            101            0              10.532033      9.5849325      9.5849325      0             -3.2243094     -1001.284       0.00042437198
+   2380000   300.48698      486            214            0              236            114            0              250            100            0              10.455305      8.2907234      8.2907234      0             -2.9702762     -999.90107      0.00042404345
+   2390000   296.22154      492            208            0              238            112            0              254            96             0              10.458484      10.113793      10.113793      0             -4.1632229     -997.2031       0.00042974398
+   2400000   303.01615      492            208            0              238            112            0              254            96             0              10.629873      6.3228291      6.3228291      0             -5.8192067     -997.84719      0.00042932653
+   2410000   296.01781      491            209            0              236            114            0              255            95             0              10.755414      11.823234      11.823234      0              0.85004544    -997.83179      0.00042941796
+   2420000   305.61913      493            207            0              242            108            0              251            99             0              10.709128     -1.72524       -1.72524        0              2.8497258     -997.21611      0.00043111308
+   2430000   300.43314      493            207            0              239            111            0              254            96             0              10.742037      5.7954461      5.7954461      0              2.7133754     -997.10129      0.00043129215
+   2440000   300.16189      491            209            0              238            112            0              253            97             0              10.555442      32.317876      32.317876      0              4.5591442     -997.28874      0.00043036135
+   2450000   300.41134      489            211            0              237            113            0              252            98             0              10.381424      17.895404      17.895404      0             -9.6997531     -996.74461      0.00042794255
+   2460000   299.54329      483            217            0              234            116            0              249            101            0              10.967838      7.8446786      7.8446786      0              3.7190224     -994.84704      0.00042282778
+   2470000   293.98666      484            216            0              233            117            0              251            99             0              10.955627      12.845331      12.845331      0              4.0091771     -991.05272      0.0004262329 
+   2480000   304.25033      485            215            0              233            117            0              252            98             0              11.051749      10.421187      10.421187      0             -2.892138      -991.34799      0.00042742167
+   2490000   302.50281      492            208            0              236            114            0              256            94             0              11.01119       6.6357907      6.6357907      0              5.3959804     -991.20531      0.00043145361
+   2500000   311.22549      494            206            0              240            110            0              254            96             0              11.165399      6.1635023      6.1635023      0             -0.37627553    -991.89548      0.00043458375
+   2510000   301.67951      491            209            0              240            110            0              251            99             0              10.81323       17.579474      17.579474      0             -2.7285496     -993.08457      0.00043167575
+   2520000   304.08703      490            210            0              235            115            0              255            95             0              10.992552      7.0257357      7.0257357      0              0.24223184    -991.34571      0.000431186  
+   2530000   326.14575      493            207            0              240            110            0              253            97             0              10.662688      15.22693       15.22693       0             -10.346432     -991.45254      0.00043406684
+   2540000   315.64089      495            205            0              239            111            0              256            94             0              10.834895      21.664988      21.664988      0              7.310078      -993.30728      0.0004348865 
+   2550000   278.48759      494            206            0              238            112            0              256            94             0              10.4356       -7.5101383     -7.5101383      0             -4.1485655     -991.54767      0.00043426535
+   2560000   294.72227      488            212            0              234            116            0              254            96             0              10.87214       7.7454441      7.7454441      0              6.9528058     -992.04907      0.00042914601
+   2570000   292.60885      489            211            0              233            117            0              256            94             0              10.673365      5.7962356      5.7962356      0              0.3153524     -990.83154      0.00043073341
+   2580000   310.73007      484            216            0              231            119            0              253            97             0              10.768556      13.11186       13.11186       0             -6.6994472     -988.4814       0.00042602012
+   2590000   289.5317       483            217            0              230            120            0              253            97             0              10.665         3.9344192      3.9344192      0              4.7911757     -986.40355      0.00042705225
+   2600000   306.19483      480            220            0              228            122            0              252            98             0              10.620511      10.349237      10.349237      0              2.107279      -984.03594      0.0004268951 
+   2610000   317.40759      478            222            0              229            121            0              249            101            0              10.758864      2.0893193      2.0893193      0              0.58388248    -980.95242      0.00042568407
+   2620000   301.99044      488            212            0              233            117            0              255            95             0              10.665078      17.727372      17.727372      0              0.29744307    -979.1001       0.0004351878 
+   2630000   295.99443      490            210            0              234            116            0              256            94             0              11.209923      17.707973      17.707973      0              3.8444565     -979.98853      0.00043657345
+   2640000   289.84358      491            209            0              231            119            0              260            90             0              10.863302      15.605593      15.605593      0              0.29183165    -981.42662      0.00043762725
+   2650000   297.33         488            212            0              232            118            0              256            94             0              10.69842       11.032083      11.032083      0             -2.4700689     -980.46183      0.0004336407 
+   2660000   308.21476      487            213            0              231            119            0              256            94             0              10.6779        8.2385273      8.2385273      0              0.94866159    -982.68406      0.0004330122 
+   2670000   279.20821      490            210            0              232            118            0              258            92             0              10.582533      17.586023      17.586023      0             -3.6482051     -986.11718      0.00043460125
+   2680000   305.47589      488            212            0              232            118            0              256            94             0              10.944813      11.486645      11.486645      0              3.2516473     -984.81197      0.0004320207 
+   2690000   291.82497      484            216            0              228            122            0              256            94             0              10.73207       10.956405      10.956405      0             -0.35482409    -984.48572      0.00042975224
+   2700000   307.8645       485            215            0              232            118            0              253            97             0              10.829042      7.8318122      7.8318122      0             -0.57251892    -982.64909      0.00043059837
+   2710000   299.11407      481            219            0              228            122            0              253            97             0              10.662687      13.645967      13.645967      0              3.4591627     -983.66208      0.00042741203
+   2720000   305.79217      475            225            0              224            126            0              251            99             0              10.584928     -1.8530557     -1.8530557      0             -1.0810722     -980.97969      0.00042245163
+   2730000   292.11679      476            224            0              223            127            0              253            97             0              10.767705      20.072589      20.072589      0              5.6384684     -980.42648      0.000423992  
+   2740000   302.42761      475            225            0              223            127            0              252            98             0              10.579529      7.3910818      7.3910818      0              4.747918      -978.06005      0.00042368716
+   2750000   301.3185       476            224            0              223            127            0              253            97             0              10.534216      9.4849098      9.4849098      0              5.3036293     -976.7425       0.00042628903
+   2760000   289.63199      479            221            0              227            123            0              252            98             0              10.633885      20.597517      20.597517      0              2.5919479     -975.37246      0.00042967894
+   2770000   302.02598      474            226            0              220            130            0              254            96             0              10.313805      8.6417359      8.6417359      0             -1.926154      -972.20222      0.0004252925 
+   2780000   302.5266       476            224            0              220            130            0              256            94             0              10.878466      10.686994      10.686994      0              3.1664428     -969.49343      0.00042768038
+   2790000   288.88504      473            227            0              220            130            0              253            97             0              10.586691      9.7978679      9.7978679      0             -2.5909919     -967.9813       0.00042579428
+   2800000   286.9615       476            224            0              221            129            0              255            95             0              10.378285      18.182825      18.182825      0              2.8810144     -965.7616       0.00043026388
+   2810000   306.26095      469            231            0              218            132            0              251            99             0              10.586083      4.871227       4.871227       0              3.8902074     -964.39412      0.00042418554
+   2820000   292.60318      470            230            0              217            133            0              253            97             0              10.841413      15.719019      15.719019      0             -3.1915434     -961.99343      0.00042628387
+   2830000   297.71661      467            233            0              215            135            0              252            98             0              10.918992      10.083969      10.083969      0              3.2916142     -958.70969      0.00042507038
+   2840000   296.75029      473            227            0              220            130            0              253            97             0              10.810063      9.9532791      9.9532791      0              2.6421641     -956.05778      0.00043225304
+   2850000   312.42051      474            226            0              219            131            0              255            95             0              11.106922      12.173084      12.173084      0             -2.6725147     -956.54004      0.00043162233
+   2860000   308.33203      477            223            0              225            125            0              252            98             0              10.691824      11.916452      11.916452      0             -3.6890997     -958.94834      0.00043413076
+   2870000   305.67704      477            223            0              222            128            0              255            95             0              10.854548      12.138792      12.138792      0             -3.272332      -958.61997      0.00043426057
+   2880000   298.14572      478            222            0              219            131            0              259            91             0              10.819592      8.224641       8.224641       0             -2.5210152     -958.70387      0.00043651029
+   2890000   302.34682      473            227            0              221            129            0              252            98             0              10.951953      10.812307      10.812307      0              3.1963065     -959.04548      0.00043012473
+   2900000   298.50035      474            226            0              222            128            0              252            98             0              10.594321      13.216585      13.216585      0              4.893395      -959.54249      0.00043108853
+   2910000   292.99036      476            224            0              224            126            0              252            98             0              10.494953      9.2633506      9.2633506      0             -2.4536804     -959.03772      0.00043269287
+   2920000   292.69134      477            223            0              220            130            0              257            93             0              10.96826       12.108757      12.108757      0             -2.9173764     -960.33416      0.00043350984
+   2930000   293.11725      477            223            0              221            129            0              256            94             0              11.117541      6.7115083      6.7115083      0              10.455633     -957.73965      0.00043449055
+   2940000   297.98192      475            225            0              223            127            0              252            98             0              10.630575      9.7157464      9.7157464      0             -0.6017852     -955.98578      0.00043430344
+   2950000   285.15258      474            226            0              222            128            0              252            98             0              10.964998      8.5504578      8.5504578      0             -3.3109042     -955.88244      0.00043266502
+   2960000   313.68347      470            230            0              218            132            0              252            98             0              10.718586      9.6635765      9.6635765      0              1.8072029     -954.92384      0.00042922962
+   2970000   293.97736      469            231            0              219            131            0              250            100            0              10.502557      9.2165598      9.2165598      0              2.6076748     -954.55288      0.00042811002
+   2980000   308.92269      472            228            0              224            126            0              248            102            0              11.042529     -4.3758038     -4.3758038      0              0.65942027    -955.52209      0.00043053536
+   2990000   307.19241      470            230            0              221            129            0              249            101            0              10.757884      11.164592      11.164592      0             -1.7187869     -956.40939      0.00042834171
+   3000000   292.48575      470            230            0              223            127            0              247            103            0              10.443782      11.467253      11.467253      0              0.47322575    -953.55178      0.00043016998
+   3010000   299.20528      468            232            0              222            128            0              246            104            0              10.661823      12.603109      12.603109      0              1.8571471     -953.35849      0.0004280646 
+   3020000   313.62786      467            233            0              221            129            0              246            104            0              10.803187      7.0311091      7.0311091      0              6.5173906     -952.89178      0.00042859589
+   3030000   304.22905      463            237            0              219            131            0              244            106            0              10.747471      10.372545      10.372545      0             -0.68220353    -952.31676      0.00042427487
+   3040000   290.61908      473            227            0              223            127            0              250            100            0              10.750056      3.6390961      3.6390961      0              7.7474492     -952.55094      0.00043228966
+   3050000   292.68777      467            233            0              223            127            0              244            106            0              10.477282      9.8163514      9.8163514      0              1.2499171     -954.24428      0.00042745646
+   3060000   316.59556      469            231            0              222            128            0              247            103            0              11.073283      14.751494      14.751494      0             -8.1110761     -953.62766      0.00042990661
+   3070000   295.38631      463            237            0              218            132            0              245            105            0              10.616017      7.4603818      7.4603818      0             -5.1322599     -950.96998      0.00042295621
+   3080000   316.46265      463            237            0              219            131            0              244            106            0              10.901742      12.630601      12.630601      0              5.3776098     -948.82143      0.00042592246
+   3090000   294.95146      460            240            0              216            134            0              244            106            0              10.386644      8.6919853      8.6919853      0             -0.7257867     -946.2072       0.00042419299
+   3100000   298.58439      469            231            0              223            127            0              246            104            0              10.644167      14.455743      14.455743      0             -3.6356204     -942.49887      0.00043429006
+   3110000   307.81618      469            231            0              221            129            0              248            102            0              10.884277      8.7702635      8.7702635      0              0.3470855     -941.50846      0.00043465808
+   3120000   310.25632      466            234            0              219            131            0              247            103            0              10.393874      5.1749629      5.1749629      0             -0.29886655    -941.00392      0.00043109684
+   3130000   305.77233      458            242            0              217            133            0              241            109            0              10.931848      8.2773412      8.2773412      0              0.36503998    -939.22974      0.00042547755
+   3140000   308.08546      459            241            0              213            137            0              246            104            0              10.415115      5.6800135      5.6800135      0             -3.5037806     -938.36996      0.00042871135
+   3150000   297.24135      460            240            0              215            135            0              245            105            0              10.560387      12.535835      12.535835      0             -12.507938     -937.25509      0.00042839367
+   3160000   301.33014      454            246            0              213            137            0              241            109            0              10.262449      9.6927491      9.6927491      0              1.0796835     -937.32562      0.00042323914
+   3170000   308.48016      449            251            0              210            140            0              239            111            0              10.492085      12.198611      12.198611      0              0.42574824    -937.06402      0.00041839985
+   3180000   292.74727      449            251            0              210            140            0              239            111            0              10.624786      10.544872      10.544872      0              1.2737869     -935.39521      0.00041891136
+   3190000   318.98437      452            248            0              213            137            0              239            111            0              10.818461      16.725581      16.725581      0             -3.2156056     -935.03914      0.00042195489
+   3200000   302.12527      449            251            0              210            140            0              239            111            0              10.278327      15.163532      15.163532      0             -3.2759598     -933.56358      0.00042019153
+   3210000   285.73417      453            247            0              207            143            0              246            104            0              10.433509      4.9289211      4.9289211      0              2.0741599     -931.89857      0.00042436473
+   3220000   300.59011      453            247            0              211            139            0              242            108            0              10.644195      10.804306      10.804306      0              4.930846      -930.40393      0.00042492513
+   3230000   303.49454      454            246            0              210            140            0              244            106            0              10.668225      8.6910686      8.6910686      0             -0.74374571    -928.34439      0.00042629979
+   3240000   290.69678      459            241            0              210            140            0              249            101            0              10.718663      16.289935      16.289935      0              4.0559123     -926.90394      0.00043222771
+   3250000   305.94814      452            248            0              205            145            0              247            103            0              10.29751       4.8135933      4.8135933      0              2.4815314     -925.01213      0.00042624268
+   3260000   308.71191      449            251            0              205            145            0              244            106            0              10.775441      14.948711      14.948711      0             -1.6655325     -923.94389      0.00042491009
+   3270000   314.2868       456            244            0              209            141            0              247            103            0              10.863368      9.3565924      9.3565924      0              0.67528359    -922.44418      0.00043202744
+   3280000   296.73375      449            251            0              206            144            0              243            107            0              10.703885      9.4262203      9.4262203      0             -0.45220797    -925.08727      0.00042393518
+   3290000   302.57722      452            248            0              206            144            0              246            104            0              10.702295      9.2495296      9.2495296      0             -1.3871076     -923.29361      0.0004276083 
+   3300000   286.08239      453            247            0              204            146            0              249            101            0              10.62223       9.6553733      9.6553733      0              1.1094608     -924.99771      0.00042737163
+   3310000   291.11469      455            245            0              205            145            0              250            100            0              10.657776      11.711136      11.711136      0             -6.1244196     -924.33119      0.00042925813
+   3320000   296.66198      455            245            0              207            143            0              248            102            0              10.484653      23.109637      23.109637      0              5.6739005     -924.70211      0.00042898098
+   3330000   288.0081       447            253            0              199            151            0              248            102            0              10.727231      24.976864      24.976864      0              6.6923107     -923.21802      0.00042324958
+   3340000   304.18033      445            255            0              199            151            0              246            104            0              10.074346      13.641392      13.641392      0              2.1518785     -923.03638      0.00042086392
+   3350000   297.38065      450            250            0              201            149            0              249            101            0              10.727805      9.1490411      9.1490411      0             -2.9237069     -920.45008      0.00042703222
+   3360000   291.02888      445            255            0              201            149            0              244            106            0              10.540199      18.993951      18.993951      0             -3.2248817     -920.20135      0.00042362316
+   3370000   310.34093      439            261            0              196            154            0              243            107            0              10.616969      3.463302       3.463302       0              5.3052833     -919.03051      0.00041756362
+   3380000   290.96485      443            257            0              200            150            0              243            107            0              10.238237      14.452036      14.452036      0             -2.8929892     -917.15092      0.00042101224
+   3390000   301.59896      441            259            0              198            152            0              243            107            0              10.746652      8.8779235      8.8779235      0              1.7652747     -915.13911      0.0004205136 
+   3400000   289.21682      440            260            0              198            152            0              242            108            0              10.479115      5.1086701      5.1086701      0              4.9763449     -912.58949      0.00042059542
+   3410000   302.59612      440            260            0              201            149            0              239            111            0              10.664019      9.7776557      9.7776557      0              2.087372      -910.67235      0.00042181859
+   3420000   288.94612      435            265            0              197            153            0              238            112            0              10.31649       15.487988      15.487988      0              1.1731291     -910.45633      0.00041669352
+   3430000   291.19408      432            268            0              195            155            0              237            113            0              10.43451       12.389862      12.389862      0              4.4897176     -907.30006      0.00041562725
+   3440000   293.74914      433            267            0              195            155            0              238            112            0              10.751789      8.9051046      8.9051046      0              3.9772284     -904.16884      0.00041799324
+   3450000   315.55612      435            265            0              194            156            0              241            109            0              10.812792      14.998479      14.998479      0             -9.5132129     -902.29808      0.00042109169
+   3460000   311.93942      438            262            0              197            153            0              241            109            0              10.692656      16.780478      16.780478      0             -4.3523011     -902.2776       0.00042343276
+   3470000   311.17197      431            269            0              193            157            0              238            112            0              10.699585      9.1148398      9.1148398      0              2.1371422     -900.59435      0.00041797757
+   3480000   303.39957      434            266            0              194            156            0              240            110            0              10.308917      9.4841495      9.4841495      0             -1.0250646     -898.62756      0.00042148172
+   3490000   315.75525      433            267            0              197            153            0              236            114            0              10.589073      11.517366      11.517366      0             -5.4135211     -897.5132       0.00042196614
+   3500000   300.60617      439            261            0              201            149            0              238            112            0              10.953306      9.1817772      9.1817772      0              2.2520128     -894.83289      0.00042775746
+   3510000   307.12862      434            266            0              200            150            0              234            116            0              10.253539      9.9305912      9.9305912      0             -2.4994337     -893.20401      0.00042370206
+   3520000   294.98742      429            271            0              199            151            0              230            120            0              10.521668      8.8074743      8.8074743      0             -3.0857141     -890.27413      0.00041934186
+   3530000   289.31758      429            271            0              198            152            0              231            119            0              10.095679      11.116449      11.116449      0              9.7654951     -888.79775      0.0004213059 
+   3540000   283.9434       430            270            0              194            156            0              236            114            0              10.290247      10.429152      10.429152      0             -1.4311777     -888.69141      0.00042231242
+   3550000   295.49497      431            269            0              195            155            0              236            114            0              10.237667      6.4707282      6.4707282      0             -0.32574707    -888.2858       0.00042333701
+   3560000   281.87311      428            272            0              191            159            0              237            113            0              10.416797      6.7057656      6.7057656      0             -3.8928929     -886.91156      0.00042275385
+   3570000   289.57173      432            268            0              194            156            0              238            112            0              10.727515      5.159021       5.159021       0              9.4613941     -885.32783      0.00042603401
+   3580000   302.85923      434            266            0              198            152            0              236            114            0              10.589587      8.0571127      8.0571127      0              6.9755893     -882.02418      0.00042937773
+   3590000   292.38679      443            257            0              200            150            0              243            107            0              11.125451      11.741509      11.741509      0             -6.2647081     -884.26384      0.00043800657
+   3600000   300.37798      444            256            0              202            148            0              242            108            0              11.181216      6.9005788      6.9005788      0             -3.2439373     -886.66218      0.0004359586 
+   3610000   296.78472      441            259            0              199            151            0              242            108            0              10.638549      14.212391      14.212391      0             -1.9250113     -888.0873       0.00043425718
+   3620000   306.56535      442            258            0              200            150            0              242            108            0              11.087425      13.737034      13.737034      0             -2.1588057     -887.68387      0.00043472162
+   3630000   302.15729      447            253            0              201            149            0              246            104            0              10.82611       5.3767474      5.3767474      0             -0.85079246    -889.97497      0.00043817443
+   3640000   299.22087      446            254            0              206            144            0              240            110            0              11.01311       6.5998527      6.5998527      0              1.0052371     -891.9911       0.00043625214
+   3650000   304.98865      443            257            0              203            147            0              240            110            0              10.689317      10.997581      10.997581      0             -0.32094511    -892.24006      0.00043426777
+   3660000   292.17112      447            253            0              208            142            0              239            111            0              11.005179      16.897506      16.897506      0              2.6117105     -894.45648      0.00043642555
+   3670000   299.0749       445            255            0              207            143            0              238            112            0              10.777332      3.3585382      3.3585382      0              9.0900404     -894.8267       0.00043376605
+   3680000   294.93499      446            254            0              206            144            0              240            110            0              10.828662      10.983843      10.983843      0              4.8385175     -894.90147      0.00043455278
+   3690000   292.64808      441            259            0              202            148            0              239            111            0              10.6081       -0.77108485    -0.77108485     0              16.557874     -895.01535      0.00043018246
+   3700000   296.3432       448            252            0              207            143            0              241            109            0              11.096023      10.441573      10.441573      0             -1.0608624     -894.47713      0.00043713864
+   3710000   300.34243      443            257            0              204            146            0              239            111            0              10.593085      1.5293375      1.5293375      0             -0.11448039    -893.74813      0.00043307751
+   3720000   290.2926       443            257            0              200            150            0              243            107            0              10.743515      15.612569      15.612569      0              2.5772908     -895.43135      0.0004319982 
+   3730000   303.92881      445            255            0              202            148            0              243            107            0              10.927911      10.109555      10.109555      0              3.7529906     -895.60976      0.00043364811
+   3740000   300.12317      445            255            0              203            147            0              242            108            0              10.775106      12.715963      12.715963      0              0.027666283   -895.98005      0.00043356961
+   3750000   298.22919      442            258            0              201            149            0              241            109            0              10.893865      2.4493326      2.4493326      0             -5.6785417     -895.26621      0.00043059489
+   3760000   306.18988      442            258            0              199            151            0              243            107            0              10.656234      5.191136       5.191136       0             -3.5326894     -895.50992      0.00043058315
+   3770000   307.36202      438            262            0              201            149            0              237            113            0              10.402824      13.688223      13.688223      0              3.933127      -895.80538      0.00042765941
+   3780000   299.56486      446            254            0              204            146            0              242            108            0              10.720349      12.310456      12.310456      0             -2.3294943     -896.81116      0.00043335551
+   3790000   296.0521       448            252            0              203            147            0              245            105            0              10.783511      11.759998      11.759998      0             -2.4958744     -899.50795      0.00043473933
+   3800000   291.49222      445            255            0              203            147            0              242            108            0              10.557775      7.4143626      7.4143626      0              1.4077529     -901.97234      0.00042894104
+   3810000   277.74106      451            249            0              206            144            0              245            105            0              10.496783      4.4468728      4.4468728      0             -1.3840774     -900.94934      0.00043617066
+   3820000   295.25586      443            257            0              198            152            0              245            105            0              10.786127      15.247769      15.247769      0             -7.2414428     -903.41319      0.00042854377
+   3830000   307.52743      442            258            0              199            151            0              243            107            0              10.838141      22.407381      22.407381      0             -0.055146606   -902.87621      0.00042704978
+   3840000   306.82945      440            260            0              198            152            0              242            108            0              10.616311      4.9684021      4.9684021      0             -6.2697329     -901.23446      0.00042646025
+   3850000   303.99189      442            258            0              200            150            0              242            108            0              10.498885      20.497081      20.497081      0             -2.4373236     -902.89485      0.00042752958
+   3860000   316.36392      447            253            0              199            151            0              248            102            0              10.9679        22.3855        22.3855        0             -0.36445088    -904.49794      0.00043177695
+   3870000   291.06497      444            256            0              200            150            0              244            106            0              10.852682      7.9827677      7.9827677      0             -1.8954134     -904.93362      0.00042871322
+   3880000   294.69766      445            255            0              201            149            0              244            106            0              10.77115       11.520753      11.520753      0             -6.7005092     -907.31901      0.00042711145
+   3890000   299.53956      440            260            0              198            152            0              242            108            0              10.122535      5.7481617      5.7481617      0              0.056294783   -907.80604      0.00042283945
+   3900000   289.70421      447            253            0              200            150            0              247            103            0              10.681804      10.582265      10.582265      0              0.8170851     -908.60092      0.00042906565
+   3910000   302.85113      441            259            0              199            151            0              242            108            0              10.448508      10.723832      10.723832      0             -2.1907083     -910.07002      0.00042223906
+   3920000   311.82388      442            258            0              202            148            0              240            110            0              10.747028      9.3217656      9.3217656      0              2.3328601     -911.14917      0.00042320865
+   3930000   299.28732      446            254            0              201            149            0              245            105            0              10.791882      14.24913       14.24913       0             -4.7939257     -913.91868      0.00042605116
+   3940000   298.20133      444            256            0              203            147            0              241            109            0              10.371718      15.50932       15.50932       0              0.22994076    -918.73545      0.00042199568
+   3950000   305.64961      443            257            0              201            149            0              242            108            0              10.424568      7.8132461      7.8132461      0              1.9527449     -922.18601      0.00041847549
+   3960000   298.73815      441            259            0              200            150            0              241            109            0              10.440011      5.1668424      5.1668424      0             -3.7094076     -923.10788      0.0004172992 
+   3970000   304.43426      441            259            0              201            149            0              240            110            0              10.454513      8.3709322      8.3709322      0              2.0508997     -922.33975      0.0004176785 
+   3980000   320.67048      441            259            0              201            149            0              240            110            0              10.64794       7.2480784      7.2480784      0             -5.8604345     -920.14876      0.00041793244
+   3990000   296.50215      429            271            0              197            153            0              232            118            0              10.260406      10.34124       10.34124       0              1.9826091     -918.37499      0.00040819192
+   4000000   307.77958      428            272            0              195            155            0              233            117            0              10.08825       2.7327794      2.7327794      0              1.7881483     -914.34513      0.00041014132
+   4010000   297.10351      436            264            0              200            150            0              236            114            0              10.377657      6.7052059      6.7052059      0              1.7432267     -911.77811      0.0004170201 
+   4020000   309.03574      438            262            0              199            151            0              239            111            0              10.339677      9.693482       9.693482       0              0.92593929    -911.38688      0.00041940616
+   4030000   291.46306      446            254            0              203            147            0              243            107            0              10.704027      9.5403496      9.5403496      0              6.4632056     -911.11319      0.00042738092
+   4040000   289.7642       441            259            0              202            148            0              239            111            0              10.366341      9.2306601      9.2306601      0              0.38429826    -910.48301      0.0004226817 
+   4050000   304.06591      436            264            0              200         
