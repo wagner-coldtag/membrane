@@ -112,13 +112,13 @@ MOLAR_MASS = {  # g/mol
 # Two membrane sizes, each holding the same set of case subfolders
 # (co2 / ch4 / n2 / mixture_cn / mixture_cc) under its own top-level folder.
 MEMBRANE_FOLDER = {
-    "0.6 nm": "membrane_06nm",
+    "0.8 nm": "membrane_08nm",
     "1 nm": "membrane_1nm",
     "2 nm": "membrane_2nm",
 
 }
 MEMBRANE_PORE_AREA_A2 = {  # Å², used as the default membrane area
-    "0.6 nm": 252.0,
+    "0.8 nm": 336,
     "1 nm": 420.0,
     "2 nm": 840.0,
 }
