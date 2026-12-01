@@ -71,8 +71,8 @@ ALTERNATIVAS = {
 RESPOSTA_CORRETA = "A"  # troque se quiser
 
 FEEDBACK = {
-    "A": "Exatamente! A estrutura mais próxima do grafeno pristino aumenta a resistência do material"
-    "B": "Cuidado, observe o padrão de anéis no centro da estrutura."
+    "A": "Exatamente! A estrutura mais próxima do grafeno pristino aumenta a resistência do material",
+    "B": "Cuidado, observe o padrão de anéis no centro da estrutura.",
     "C": "Cuidado, observe atentamente ambas estruturas. Qual a dferença entre elas. "
 
 }
